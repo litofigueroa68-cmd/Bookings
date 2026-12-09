@@ -1,0 +1,2345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swiftcabs — Taxi Booking & Dispatch System</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-hover: #334155;
+    --border: #334155;
+    --text: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent: #f59e0b;
+    --accent-hover: #d97706;
+    --accent-text: #0f172a;
+    --danger: #ef4444;
+    --danger-hover: #dc2626;
+    --success: #10b981;
+    --whatsapp: #25D366;
+    --whatsapp-hover: #1ebe5d;
+    --info: #3b82f6;
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 60px;
+  }
+
+  /* LOCK OVERLAY */
+  #lockOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.98);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .lock-card {
+    background: var(--surface);
+    border: 2px solid var(--accent);
+    border-radius: 14px;
+    padding: 28px 22px;
+    width: 100%;
+    max-width: 360px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  }
+
+  .lock-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--text);
+    margin: 12px 0 6px;
+  }
+
+  .lock-sub {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+  }
+
+  .pin-dots {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .pin-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: transparent;
+    transition: background 0.12s;
+  }
+
+  .pin-dot.filled {
+    background: var(--accent);
+  }
+
+  .pin-pad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .pin-key {
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .pin-key:active {
+    background: var(--accent);
+    color: var(--accent-text);
+  }
+
+  .pin-key.pin-fn {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+  }
+
+  .lock-error {
+    color: var(--danger);
+    font-size: 0.85rem;
+    font-weight: 700;
+    min-height: 20px;
+    margin-bottom: 8px;
+  }
+
+  header {
+    background-color: var(--surface);
+    border-bottom: 2px solid var(--accent);
+    padding: 14px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-badge {
+    background: var(--accent);
+    color: var(--accent-text);
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+    font-size: 1.1rem;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 20px auto;
+    padding: 0 16px;
+  }
+
+  .page-view { display: none; }
+  .page-view.active { display: block; }
+
+  .home-hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 20px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .hero-clock {
+    font-size: 3.1rem;
+    font-weight: 800;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+    letter-spacing: 1px;
+  }
+
+  .hero-date {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-top: 6px;
+    margin-bottom: 24px;
+  }
+
+  .hero-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+
+  .btn-hero {
+    padding: 16px 20px;
+    font-size: 1.1rem;
+    border-radius: 10px;
+    justify-content: center;
+  }
+
+  #alertBanner {
+    display: none;
+    background: linear-gradient(90deg, #b45309, #f59e0b);
+    color: #000;
+    padding: 14px 20px;
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    font-weight: 700;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(245, 158, 11, 0.4);
+    animation: pulse 1.5s infinite;
+  }
+
+  #alertBanner.error-banner {
+    background: linear-gradient(90deg, #991b1b, #ef4444);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(239, 68, 68, 0.4);
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.008); }
+    100% { transform: scale(1); }
+  }
+
+  .btn {
+    background: var(--accent);
+    color: var(--accent-text);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: background 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    text-decoration: none;
+  }
+
+  .btn:hover { background: var(--accent-hover); }
+  .btn-secondary { background: var(--surface-hover); color: var(--text); }
+  .btn-secondary:hover { background: #475569; }
+  .btn-danger { background: var(--danger); color: #fff; padding: 6px 10px; font-size: 0.85rem; }
+  .btn-danger:hover { background: var(--danger-hover); }
+  .btn-info { background: var(--info); color: #fff; }
+  .btn-info:hover { background: #2563eb; }
+  .btn-success { background: var(--success); color: #0f172a; }
+  .btn-success:hover { background: #059669; }
+  .btn-whatsapp { background: var(--whatsapp); color: #0f172a; }
+  .btn-whatsapp:hover { background: var(--whatsapp-hover); }
+  .btn-sm { padding: 6px 10px; font-size: 0.85rem; }
+
+  .btn-mic {
+    background: var(--info);
+    color: #fff;
+  }
+
+  .btn-mic.listening {
+    background: var(--danger);
+    color: #fff;
+    animation: pulse 1s infinite;
+  }
+
+  .mic-status {
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: 600;
+    min-height: 20px;
+  }
+
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+  }
+
+  .tab-btn {
+    background: var(--surface);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.95rem;
+  }
+
+  .tab-btn.active {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+  }
+
+  .tab-btn.tab-cancel-btn.active {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+
+  .badge-count {
+    background: rgba(0,0,0,0.25);
+    padding: 2px 7px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    margin-left: 6px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+
+  .card-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--accent);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .card-title.danger-title { color: var(--danger); }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-group.full-width {
+    grid-column: 1 / -1;
+  }
+
+  .label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+
+  input, select, textarea {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 1rem;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 82px;
+    line-height: 1.4;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .checkbox-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 14px;
+    padding: 12px;
+    background: var(--bg);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+
+  .checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text);
+    font-size: 0.95rem;
+  }
+
+  .checkbox-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+  }
+
+  #returnFields {
+    display: none;
+    margin-top: 14px;
+    padding: 14px;
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid var(--info);
+    border-radius: 8px;
+  }
+
+  .table-wrap { overflow-x: auto; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  th, td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.95rem;
+    vertical-align: top;
+  }
+
+  th {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  tr:hover { background: rgba(255,255,255,0.03); }
+
+  .details-cell {
+    font-weight: 600;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .tag-block { background: rgba(245, 158, 11, 0.2); color: var(--accent); border: 1px solid var(--accent); }
+  .tag-single { background: rgba(16, 185, 129, 0.2); color: var(--success); }
+  .tag-return { background: rgba(59, 130, 246, 0.2); color: var(--info); }
+  .tag-due { background: var(--accent); color: #000; animation: pulse 1.2s infinite; }
+
+  .plain-report-box {
+    background: #090d16;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    font-family: "Courier New", Courier, monospace;
+    white-space: pre-wrap;
+    font-size: 0.9rem;
+    color: #e2e8f0;
+    max-height: 450px;
+    overflow-y: auto;
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .empty-msg {
+    text-align: center;
+    padding: 30px;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  .sound-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+  }
+</style>
+</head>
+<body>
+
+<!-- LOCK SCREEN OVERLAY (PIN + ANDROID FINGERPRINT / DEVICE UNLOCK) -->
+<div id="lockOverlay" style="display:none;">
+  <div class="lock-card">
+    <div class="brand-badge" style="display:inline-block;">SWIFTCABS</div>
+    <div id="lockTitle" class="lock-title">Enter 4-Digit PIN</div>
+    <div id="lockSub" class="lock-sub">Unlock dispatch system</div>
+
+    <div class="pin-dots" id="pinDots">
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+      <div class="pin-dot"></div>
+    </div>
+
+    <div id="lockError" class="lock-error"></div>
+
+    <div class="pin-pad" id="pinPad">
+      <button type="button" class="pin-key" data-digit="1">1</button>
+      <button type="button" class="pin-key" data-digit="2">2</button>
+      <button type="button" class="pin-key" data-digit="3">3</button>
+      <button type="button" class="pin-key" data-digit="4">4</button>
+      <button type="button" class="pin-key" data-digit="5">5</button>
+      <button type="button" class="pin-key" data-digit="6">6</button>
+      <button type="button" class="pin-key" data-digit="7">7</button>
+      <button type="button" class="pin-key" data-digit="8">8</button>
+      <button type="button" class="pin-key" data-digit="9">9</button>
+      <button type="button" class="pin-key pin-fn" id="btnPinClear">Clear</button>
+      <button type="button" class="pin-key" data-digit="0">0</button>
+      <button type="button" class="pin-key pin-fn" id="btnPinBack">⌫</button>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <button type="button" class="btn btn-info" id="btnBioUnlock" style="width:100%; justify-content:center; display:none;">
+        👆 Unlock with Fingerprint / Screen Lock
+      </button>
+      <button type="button" class="btn btn-secondary btn-sm" id="btnSkipPinSetup" style="width:100%; justify-content:center; display:none;">
+        Skip Lock Setup
+      </button>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="brand">
+    <div class="brand-badge">SWIFTCABS</div>
+    <div>
+      <div style="font-weight: 700; font-size: 1.05rem;">Dispatch &amp; Booking System</div>
+      <div class="sound-bar">
+        <span id="audioStatus">🔊 Alerts Ready</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnTestSound">Test Sound</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnLockNow">🔒 Lock</button>
+      </div>
+    </div>
+  </div>
+  <div id="headerNavAction"></div>
+</header>
+
+<div class="container">
+
+  <div id="alertBanner">
+    <span id="alertBannerText"></span>
+    <button type="button" class="btn btn-secondary btn-sm" id="btnDismissBanner">Dismiss</button>
+  </div>
+
+  <!-- PAGE 1: HOME -->
+  <div id="page-home" class="page-view active">
+
+    <div class="home-hero">
+      <div id="liveClock" class="hero-clock">00:00:00</div>
+      <div id="liveDate" class="hero-date">Loading date...</div>
+
+      <div class="hero-actions">
+        <button type="button" class="btn btn-hero" id="btnOpenNewBooking">+ Add New Booking</button>
+        <button type="button" class="btn btn-secondary btn-hero" id="btnGoReports">
+          📊 Reports &amp; Bookings (<span id="homeTodayBadge">0</span> Today)
+        </button>
+      </div>
+    </div>
+
+    <div id="newBookingCard" class="card" style="display: none;">
+      <div class="card-title">
+        <span>New Taxi Booking</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnCloseNewBooking">✕ Close</button>
+      </div>
+
+      <form id="bookingForm">
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <div class="label-row">
+              <label for="custName">Name &amp; Job Details (Pickup, Drop-off, Phone, Notes — all optional)</label>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <select id="speechLang" style="padding:5px 8px; font-size:0.85rem;">
+                  <option value="en-GB">English (UK)</option>
+                  <option value="es-ES">Español</option>
+                </select>
+                <button type="button" class="btn btn-mic btn-sm" id="btnVoiceInput">🎤 Dictate</button>
+              </div>
+            </div>
+            <div id="micStatus" class="mic-status"></div>
+            <textarea id="custName" rows="3" placeholder="e.g. Mrs Jones — 14 High St Tredegar to Nevill Hall Hospital (07700 900123)"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="bookDate">Date (Defaults Today)</label>
+            <input type="date" id="bookDate">
+          </div>
+          <div class="form-group">
+            <label for="bookDayDisplay">Day of Week (Auto)</label>
+            <input type="text" id="bookDayDisplay" readonly style="color: var(--accent); font-weight: 700;">
+          </div>
+          <div class="form-group">
+            <label for="bookTime">Time (Optional)</label>
+            <input type="time" id="bookTime">
+          </div>
+        </div>
+
+        <div class="checkbox-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="isBlockBooking">
+            🔁 Block Book (Repeat every week on this same Day &amp; Time)
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="hasReturn">
+            🔄 Add Return Journey
+          </label>
+        </div>
+
+        <div id="returnFields">
+          <div style="font-weight: 700; color: var(--info); margin-bottom: 10px;">Return Journey Details</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="returnDate">Return Date</label>
+              <input type="date" id="returnDate">
+            </div>
+            <div class="form-group">
+              <label for="returnDayDisplay">Return Day (Auto)</label>
+              <input type="text" id="returnDayDisplay" readonly style="color: var(--info); font-weight: 700;">
+            </div>
+            <div class="form-group">
+              <label for="returnTime">Return Time (Optional)</label>
+              <input type="time" id="returnTime">
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="submit" class="btn">Save Booking</button>
+          <button type="button" class="btn btn-secondary" id="btnClearForm">Clear</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Next Upcoming Call</div>
+      <div id="nextCallBox" style="font-size: 1.05rem;">No upcoming bookings scheduled.</div>
+    </div>
+
+  </div>
+
+  <!-- PAGE 2: REPORTS & BOOKINGS -->
+  <div id="page-reports" class="page-view">
+
+    <div style="margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+      <button type="button" class="btn btn-secondary" id="btnBackHome">← Back to Home</button>
+      <span id="reportsMiniClock" style="color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums;"></span>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn active" data-tab="tab-today">Today's Bookings <span class="badge-count" id="countToday">0</span></button>
+      <button type="button" class="tab-btn" data-tab="tab-tomorrow">Tomorrow's Bookings <span class="badge-count" id="countTomorrow">0</span></button>
+      <button type="button" class="tab-btn" data-tab="tab-blocks">Block Bookings <span class="badge-count" id="countBlocks">0</span></button>
+      <button type="button" class="tab-btn tab-cancel-btn" data-tab="tab-cancel">✕ Cancel Bookings</button>
+      <button type="button" class="tab-btn" data-tab="tab-reports">Export &amp; Backup</button>
+    </div>
+
+    <div id="tab-today" class="section active">
+      <div class="card">
+        <div class="card-title">
+          <span>Today's Bookings (<span id="todayHeaderDate"></span>)</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-whatsapp btn-sm" data-wa="today">💬 WhatsApp</button>
+            <button type="button" class="btn btn-success btn-sm" data-csv="today">⬇ CSV</button>
+            <button type="button" class="btn btn-info btn-sm" data-copy="today">📋 Copy Text</button>
+          </div>
+        </div>
+        <div id="todayTableContainer" class="table-wrap"></div>
+      </div>
+    </div>
+
+    <div id="tab-tomorrow" class="section">
+      <div class="card">
+        <div class="card-title">
+          <span>Tomorrow's Bookings (<span id="tomorrowHeaderDate"></span>)</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-whatsapp btn-sm" data-wa="tomorrow">💬 WhatsApp</button>
+            <button type="button" class="btn btn-success btn-sm" data-csv="tomorrow">⬇ CSV</button>
+            <button type="button" class="btn btn-info btn-sm" data-copy="tomorrow">📋 Copy Text</button>
+          </div>
+        </div>
+        <div id="tomorrowTableContainer" class="table-wrap"></div>
+      </div>
+    </div>
+
+    <div id="tab-blocks" class="section">
+      <div class="card">
+        <div class="card-title">
+          <span>Active Weekly Block Bookings</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-whatsapp btn-sm" data-wa="blocks">💬 WhatsApp</button>
+            <button type="button" class="btn btn-success btn-sm" data-csv="blocks">⬇ CSV</button>
+            <button type="button" class="btn btn-info btn-sm" data-copy="blocks">📋 Copy Text</button>
+          </div>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 14px;">
+          Block bookings repeat automatically every week on their assigned day and time until cancelled.
+        </p>
+        <div id="blocksTableContainer" class="table-wrap"></div>
+      </div>
+    </div>
+
+    <div id="tab-cancel" class="section">
+      <div class="card">
+        <div class="card-title danger-title">
+          <span>Cancel Bookings &amp; Weekly Block Bookings</span>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnPurgePast">🧹 Clear Past Single Bookings</button>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="cancelSearchInput">Search by Name, Details, Day, or Date</label>
+            <input type="text" id="cancelSearchInput" placeholder="Type name, notes, or YYYY-MM-DD...">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>1. Cancel Weekly Block Bookings</span></div>
+        <div id="cancelBlocksContainer" class="table-wrap"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>2. Cancel Individual / Future Single Bookings</span></div>
+        <div id="cancelSinglesContainer" class="table-wrap"></div>
+      </div>
+    </div>
+
+    <div id="tab-reports" class="section">
+      <div class="card">
+        <div class="card-title">Reports, Exports &amp; Database Backup</div>
+        <div class="toolbar">
+          <button type="button" class="btn btn-whatsapp" data-wa="today">💬 WhatsApp: Today</button>
+          <button type="button" class="btn btn-whatsapp" data-wa="tomorrow">💬 WhatsApp: Tomorrow</button>
+          <button type="button" class="btn btn-whatsapp" data-wa="blocks">💬 WhatsApp: Blocks</button>
+        </div>
+        <div class="toolbar">
+          <button type="button" class="btn btn-success" data-csv="today">⬇ CSV: Today</button>
+          <button type="button" class="btn btn-success" data-csv="tomorrow">⬇ CSV: Tomorrow</button>
+          <button type="button" class="btn btn-success" data-csv="blocks">⬇ CSV: Blocks</button>
+          <button type="button" class="btn btn-secondary" data-csv="all">⬇ CSV: All Future &amp; Blocks</button>
+        </div>
+        <div class="toolbar">
+          <button type="button" class="btn btn-info" data-plain="today">📄 Plain: Today</button>
+          <button type="button" class="btn btn-info" data-plain="tomorrow">📄 Plain: Tomorrow</button>
+          <button type="button" class="btn btn-info" data-plain="blocks">📄 Plain: Blocks</button>
+          <button type="button" class="btn btn-secondary" id="btnCopyPlainBox">📋 Copy Report Text</button>
+        </div>
+        <div id="plainReportOutput" class="plain-report-box">Select a report button above to view plain text...</div>
+
+        <!-- SECURITY & BIOMETRIC SETTINGS -->
+        <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <div style="font-weight:700; font-size:0.95rem;">Security &amp; Unlock Settings (Android Fingerprint + 4-Digit PIN)</div>
+            <div id="securityStatusText" style="font-size: 0.85rem; color: var(--text-muted);">Checking lock settings...</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" id="btnSetPin">🔢 Set / Change 4-Digit PIN</button>
+            <button type="button" class="btn btn-info btn-sm" id="btnRegisterBio">👆 Link Fingerprint</button>
+            <button type="button" class="btn btn-danger btn-sm" id="btnDisableLock">Disable Lock</button>
+          </div>
+        </div>
+
+        <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+          <span style="font-size: 0.85rem; color: var(--text-muted);">Backup or transfer your database between mobile &amp; laptop:</span>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary btn-sm" id="btnExportJSON">💾 Save Backup (.json)</button>
+            <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
+              📂 Load Backup (.json)
+              <input type="file" accept=".json" id="inputImportJSON" style="display:none;">
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+(function () {
+  const STORAGE_KEY = 'swiftcabs_taxi_db_v1';
+  const AUTH_KEY = 'swiftcabs_auth_v1';
+
+  let db = {
+    singleBookings: [],
+    blockBookings: [],
+    notifiedIds: []
+  };
+
+  let authState = {
+    pin: '',
+    bioCredId: ''
+  };
+
+  let pinEntry = '';
+  let lockMode = 'unlock'; // 'unlock' | 'setup' | 'confirm'
+  let tempNewPin = '';
+
+  const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+  function loadAuth() {
+    try {
+      const raw = localStorage.getItem(AUTH_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        authState.pin = parsed.pin || '';
+        authState.bioCredId = parsed.bioCredId || '';
+      }
+    } catch (e) {
+      authState = { pin: '', bioCredId: '' };
+    }
+  }
+
+  function saveAuth() {
+    try {
+      localStorage.setItem(AUTH_KEY, JSON.stringify(authState));
+    } catch (e) {}
+    updateSecurityStatusText();
+  }
+
+  function updateSecurityStatusText() {
+    const el = document.getElementById('securityStatusText');
+    if (!el) return;
+    if (!authState.pin) {
+      el.textContent = 'App lock is OFF. Set a 4-digit PIN (and optional Android fingerprint) to protect bookings.';
+    } else {
+      el.textContent = '4-Digit PIN active' + (authState.bioCredId ? ' + Fingerprint linked.' : ' (Fingerprint not linked yet).');
+    }
+  }
+
+  function renderPinDots() {
+    const dots = document.querySelectorAll('#pinDots .pin-dot');
+    dots.forEach((dot, idx) => {
+      if (idx < pinEntry.length) {
+        dot.classList.add('filled');
+      } else {
+        dot.classList.remove('filled');
+      }
+    });
+  }
+
+  function openLockScreen(mode) {
+    lockMode = mode || 'unlock';
+    pinEntry = '';
+    tempNewPin = '';
+    renderPinDots();
+    document.getElementById('lockError').textContent = '';
+
+    const titleEl = document.getElementById('lockTitle');
+    const subEl = document.getElementById('lockSub');
+    const bioBtn = document.getElementById('btnBioUnlock');
+    const skipBtn = document.getElementById('btnSkipPinSetup');
+
+    if (lockMode === 'setup') {
+      titleEl.textContent = 'Create 4-Digit PIN';
+      subEl.textContent = 'Backup code if fingerprint is unavailable';
+      bioBtn.style.display = 'none';
+      skipBtn.style.display = 'inline-flex';
+    } else {
+      titleEl.textContent = 'Enter 4-Digit PIN';
+      subEl.textContent = authState.bioCredId ? 'Use fingerprint below or enter your 4-digit PIN' : 'Enter your 4-digit PIN to unlock';
+      bioBtn.style.display = authState.bioCredId ? 'inline-flex' : 'none';
+      skipBtn.style.display = 'none';
+    }
+
+    document.getElementById('lockOverlay').style.display = 'flex';
+  }
+
+  function closeLockScreen() {
+    pinEntry = '';
+    renderPinDots();
+    document.getElementById('lockOverlay').style.display = 'none';
+  }
+
+  function handlePinDigit(digit) {
+    if (pinEntry.length >= 4) return;
+    pinEntry += digit;
+    renderPinDots();
+    document.getElementById('lockError').textContent = '';
+
+    if (pinEntry.length === 4) {
+      setTimeout(() => {
+        if (lockMode === 'setup') {
+          tempNewPin = pinEntry;
+          pinEntry = '';
+          lockMode = 'confirm';
+          renderPinDots();
+          document.getElementById('lockTitle').textContent = 'Confirm 4-Digit PIN';
+          document.getElementById('lockSub').textContent = 'Re-enter the same 4 digits';
+        } else if (lockMode === 'confirm') {
+          if (pinEntry === tempNewPin) {
+            authState.pin = pinEntry;
+            saveAuth();
+            closeLockScreen();
+            showBanner('✅ 4-Digit PIN saved! You can also link your fingerprint in Export & Backup.', false);
+          } else {
+            pinEntry = '';
+            tempNewPin = '';
+            lockMode = 'setup';
+            renderPinDots();
+            document.getElementById('lockTitle').textContent = 'Create 4-Digit PIN';
+            document.getElementById('lockError').textContent = 'PINs did not match. Try again.';
+          }
+        } else {
+          if (pinEntry === authState.pin) {
+            closeLockScreen();
+          } else {
+            playDuplicateBeep();
+            pinEntry = '';
+            renderPinDots();
+            document.getElementById('lockError').textContent = 'Incorrect PIN. Try again.';
+          }
+        }
+      }, 120);
+    }
+  }
+
+  function bufToBase64(buf) {
+    const bytes = new Uint8Array(buf);
+    let bin = '';
+    for (let i = 0; i < bytes.byteLength; i++) {
+      bin += String.fromCharCode(bytes[i]);
+    }
+    return btoa(bin);
+  }
+
+  function base64ToBuf(b64) {
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) {
+      bytes[i] = bin.charCodeAt(i);
+    }
+    return bytes.buffer;
+  }
+
+  async function registerFingerprint() {
+    if (!authState.pin) {
+      alert('Please set a 4-digit backup PIN first so you can always unlock if your fingerprint does not read.');
+      openLockScreen('setup');
+      return;
+    }
+    if (!window.PublicKeyCredential || !navigator.credentials) {
+      alert('Fingerprint / Passkey login requires opening this page over HTTPS (such as GitHub Pages) in Chrome on Android.');
+      return;
+    }
+    try {
+      const challenge = new Uint8Array(32);
+      window.crypto.getRandomValues(challenge);
+      const userId = new Uint8Array(16);
+      window.crypto.getRandomValues(userId);
+
+      const cred = await navigator.credentials.create({
+        publicKey: {
+          challenge: challenge,
+          rp: { name: 'Swiftcabs Dispatch' },
+          user: {
+            id: userId,
+            name: 'swiftcabs-driver',
+            displayName: 'Swiftcabs Driver'
+          },
+          pubKeyCredParams: [
+            { type: 'public-key', alg: -7 },
+            { type: 'public-key', alg: -257 }
+          ],
+          authenticatorSelection: {
+            authenticatorAttachment: 'platform',
+            userVerification: 'required'
+          },
+          timeout: 60000
+        }
+      });
+
+      if (cred && cred.rawId) {
+        authState.bioCredId = bufToBase64(cred.rawId);
+        saveAuth();
+        showBanner('✅ Fingerprint / Android device unlock linked!', false);
+      }
+    } catch (err) {
+      alert('Could not register fingerprint: ' + (err && err.message ? err.message : 'Make sure this page is hosted on HTTPS and device lock is enabled.'));
+    }
+  }
+
+  async function unlockWithFingerprint() {
+    if (!authState.bioCredId || !window.PublicKeyCredential || !navigator.credentials) {
+      document.getElementById('lockError').textContent = 'Fingerprint unavailable — enter your 4-digit PIN above.';
+      return;
+    }
+    try {
+      const challenge = new Uint8Array(32);
+      window.crypto.getRandomValues(challenge);
+
+      const assertion = await navigator.credentials.get({
+        publicKey: {
+          challenge: challenge,
+          allowCredentials: [{
+            type: 'public-key',
+            id: base64ToBuf(authState.bioCredId)
+          }],
+          userVerification: 'required',
+          timeout: 60000
+        }
+      });
+
+      if (assertion) {
+        closeLockScreen();
+      }
+    } catch (err) {
+      document.getElementById('lockError').textContent = 'Fingerprint not recognized — enter your 4-digit PIN above.';
+    }
+  }
+
+  function disableAppLock() {
+    if (!confirm('Remove the 4-digit PIN and fingerprint lock?')) return;
+    authState = { pin: '', bioCredId: '' };
+    saveAuth();
+    showBanner('🔓 App lock disabled.', false);
+  }
+
+  /* SPEECH-TO-TEXT DICTATION */
+  let recognition = null;
+  let isListening = false;
+
+  function initSpeechRecognition() {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const btn = document.getElementById('btnVoiceInput');
+    const statusEl = document.getElementById('micStatus');
+
+    if (!SpeechRec) {
+      btn.addEventListener('click', () => {
+        statusEl.textContent = 'Voice dictation requires Chrome/Edge over HTTPS (hosted website).';
+      });
+      return;
+    }
+
+    recognition = new SpeechRec();
+    recognition.continuous = false;
+    recognition.interimResults = true;
+
+    recognition.onstart = function () {
+      isListening = true;
+      btn.classList.add('listening');
+      btn.textContent = '⏹ Stop Mic';
+      statusEl.textContent = 'Listening... speak customer name, pickup, drop-off & phone';
+    };
+
+    recognition.onresult = function (event) {
+      let finalTranscript = '';
+      let interimTranscript = '';
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const transcript = event.results[i][0].transcript;
+        if (event.results[i].isFinal) {
+          finalTranscript += transcript;
+        } else {
+          interimTranscript += transcript;
+        }
+      }
+      if (interimTranscript) {
+        statusEl.textContent = 'Hearing: "' + interimTranscript + '"';
+      }
+      if (finalTranscript) {
+        const box = document.getElementById('custName');
+        const current = box.value.trim();
+        const cleaned = finalTranscript.trim();
+        box.value = current ? (current + ' — ' + cleaned) : cleaned;
+        statusEl.textContent = 'Added: "' + cleaned + '"';
+      }
+    };
+
+    recognition.onerror = function (event) {
+      if (event.error === 'not-allowed') {
+        statusEl.textContent = 'Microphone blocked. Allow mic permission in Chrome address bar (requires HTTPS).';
+      } else if (event.error === 'no-speech') {
+        statusEl.textContent = 'No speech detected. Tap Dictate and try again.';
+      } else {
+        statusEl.textContent = 'Mic error (' + event.error + '). Check HTTPS connection or type manually.';
+      }
+    };
+
+    recognition.onend = function () {
+      isListening = false;
+      btn.classList.remove('listening');
+      btn.textContent = '🎤 Dictate';
+    };
+
+    btn.addEventListener('click', () => {
+      if (isListening) {
+        recognition.stop();
+        return;
+      }
+      recognition.lang = document.getElementById('speechLang').value || 'en-GB';
+      try {
+        recognition.start();
+      } catch (e) {
+        statusEl.textContent = 'Could not start microphone. Please try again.';
+      }
+    });
+  }
+
+  function loadDB() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        db.singleBookings = Array.isArray(parsed.singleBookings) ? parsed.singleBookings : [];
+        db.blockBookings = Array.isArray(parsed.blockBookings) ? parsed.blockBookings : [];
+        db.notifiedIds = Array.isArray(parsed.notifiedIds) ? parsed.notifiedIds : [];
+      }
+    } catch (e) {
+      db = { singleBookings: [], blockBookings: [], notifiedIds: [] };
+    }
+  }
+
+  function saveDB() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    } catch (e) {}
+    refreshAllViews();
+  }
+
+  function formatDetails(item) {
+    const parts = [item.name || 'Quick Booking'];
+    const hasFrom = item.from && item.from !== '—';
+    const hasTo = item.to && item.to !== '—';
+    if (hasFrom || hasTo) {
+      parts.push('(' + (hasFrom ? item.from : '?') + ' → ' + (hasTo ? item.to : '?') + ')');
+    }
+    return parts.join(' ');
+  }
+
+  function goToHomePage() {
+    document.getElementById('page-reports').classList.remove('active');
+    document.getElementById('page-home').classList.add('active');
+    document.getElementById('headerNavAction').innerHTML = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function goToReportsPage() {
+    document.getElementById('page-home').classList.remove('active');
+    document.getElementById('page-reports').classList.add('active');
+    const navBox = document.getElementById('headerNavAction');
+    navBox.innerHTML = '';
+    const homeBtn = document.createElement('button');
+    homeBtn.type = 'button';
+    homeBtn.className = 'btn btn-secondary btn-sm';
+    homeBtn.textContent = '← Home';
+    homeBtn.addEventListener('click', goToHomePage);
+    navBox.appendChild(homeBtn);
+    refreshAllViews();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function openNewBookingForm() {
+    const card = document.getElementById('newBookingCard');
+    card.style.display = 'block';
+    resetForm();
+    const input = document.getElementById('custName');
+    if (input) input.focus();
+  }
+
+  function closeNewBookingForm() {
+    if (recognition && isListening) {
+      try { recognition.stop(); } catch (e) {}
+    }
+    document.getElementById('newBookingCard').style.display = 'none';
+  }
+
+  let audioCtx = null;
+  function getAudioCtx() {
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function playDuplicateBeep() {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    try {
+      [0, 0.18].forEach(offset => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(440, ctx.currentTime + offset);
+        osc.frequency.exponentialRampToValueAtTime(220, ctx.currentTime + offset + 0.14);
+        gain.gain.setValueAtTime(0.3, ctx.currentTime + offset);
+        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + offset + 0.14);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + offset);
+        osc.stop(ctx.currentTime + offset + 0.15);
+      });
+    } catch (e) {}
+  }
+
+  function playReminderChime() {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    try {
+      const notes = [523.25, 659.25, 783.99];
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.18);
+        gain.gain.setValueAtTime(0.25, ctx.currentTime + i * 0.18);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.18 + 0.45);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + i * 0.18);
+        osc.stop(ctx.currentTime + i * 0.18 + 0.46);
+      });
+    } catch (e) {}
+  }
+
+  function testAlertSound() {
+    playReminderChime();
+    showBanner('🔔 Test Notification: Audio & screen alerts are active!', false);
+  }
+
+  function formatDateLocal(dateObj) {
+    const y = dateObj.getFullYear();
+    const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+    const d = String(dateObj.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + d;
+  }
+
+  function parseDateLocal(dateStr) {
+    const parts = String(dateStr).split('-').map(Number);
+    return new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1);
+  }
+
+  function formatDisplayDate(dateStr) {
+    const d = parseDateLocal(dateStr);
+    return DAYS[d.getDay()] + ' ' + String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear();
+  }
+
+  function getTodayStr() {
+    return formatDateLocal(new Date());
+  }
+
+  function getTomorrowStr() {
+    const d = new Date();
+    d.setDate(d.getDate() + 1);
+    return formatDateLocal(d);
+  }
+
+  function updateDayDisplay(dateInputId, displayInputId) {
+    const val = document.getElementById(dateInputId).value;
+    const target = document.getElementById(displayInputId);
+    if (!val) {
+      target.value = DAYS[new Date().getDay()] + ' (Today)';
+      return;
+    }
+    const d = parseDateLocal(val);
+    target.value = DAYS[d.getDay()];
+  }
+
+  function checkConflict(dateStr, timeStr, isBlock) {
+    if (!timeStr) return null;
+
+    const targetDate = parseDateLocal(dateStr);
+    const targetDow = targetDate.getDay();
+
+    const singleConflict = db.singleBookings.find(b => b.date === dateStr && b.time === timeStr);
+    if (singleConflict) {
+      return 'Slot ' + DAYS[targetDow] + ' ' + dateStr + ' at ' + timeStr + ' is already booked for ' + singleConflict.name + '!';
+    }
+
+    const blockConflict = db.blockBookings.find(b =>
+      b.dayOfWeek === targetDow &&
+      b.time === timeStr &&
+      b.startDate <= dateStr &&
+      !(b.cancelledDates || []).includes(dateStr)
+    );
+    if (blockConflict) {
+      return 'Slot ' + DAYS[targetDow] + ' at ' + timeStr + ' is already BLOCK BOOKED for ' + blockConflict.name + '!';
+    }
+
+    if (isBlock) {
+      const futureBlock = db.blockBookings.find(b => b.dayOfWeek === targetDow && b.time === timeStr);
+      if (futureBlock) {
+        return 'A weekly block booking already exists on ' + DAYS[targetDow] + 's at ' + timeStr + ' (' + futureBlock.name + ')!';
+      }
+      const futureSingle = db.singleBookings.find(b => {
+        const d = parseDateLocal(b.date);
+        return b.date >= dateStr && d.getDay() === targetDow && b.time === timeStr;
+      });
+      if (futureSingle) {
+        return 'Conflict: ' + futureSingle.name + ' already has a single booking on ' + DAYS[targetDow] + ' ' + futureSingle.date + ' at ' + timeStr + '!';
+      }
+    }
+
+    return null;
+  }
+
+  function toggleReturnFields() {
+    const checked = document.getElementById('hasReturn').checked;
+    const retDiv = document.getElementById('returnFields');
+    retDiv.style.display = checked ? 'block' : 'none';
+    const mainDate = document.getElementById('bookDate').value || getTodayStr();
+    if (checked && !document.getElementById('returnDate').value) {
+      document.getElementById('returnDate').value = mainDate;
+      updateDayDisplay('returnDate', 'returnDayDisplay');
+    }
+  }
+
+  function handleBookingSubmit(e) {
+    e.preventDefault();
+    getAudioCtx();
+
+    const rawName = document.getElementById('custName').value.trim();
+    const date = document.getElementById('bookDate').value || getTodayStr();
+    const time = document.getElementById('bookTime').value.trim();
+    const isBlock = document.getElementById('isBlockBooking').checked;
+    const hasReturn = document.getElementById('hasReturn').checked;
+
+    const returnDate = document.getElementById('returnDate').value || date;
+    const returnTime = document.getElementById('returnTime').value.trim();
+
+    const name = rawName || 'Quick Booking';
+
+    const conflict1 = checkConflict(date, time, isBlock);
+    if (conflict1) {
+      playDuplicateBeep();
+      showBanner('🚨 DUPLICATE TIME/DATE/DAY: ' + conflict1, true);
+      return;
+    }
+
+    if (hasReturn) {
+      if (time && returnTime && date === returnDate && time === returnTime) {
+        playDuplicateBeep();
+        showBanner('🚨 DUPLICATE: Return journey cannot be the exact same date & time as outbound!', true);
+        return;
+      }
+      const conflict2 = checkConflict(returnDate, returnTime, isBlock);
+      if (conflict2) {
+        playDuplicateBeep();
+        showBanner('🚨 RETURN CONFLICT: ' + conflict2, true);
+        return;
+      }
+    }
+
+    const dObj = parseDateLocal(date);
+    if (isBlock) {
+      db.blockBookings.push({
+        id: 'blk_' + Date.now() + '_1',
+        name,
+        from: '—',
+        to: '—',
+        dayOfWeek: dObj.getDay(),
+        dayName: DAYS[dObj.getDay()],
+        startDate: date,
+        time,
+        isReturn: false,
+        cancelledDates: []
+      });
+    } else {
+      db.singleBookings.push({
+        id: 'sng_' + Date.now() + '_1',
+        name,
+        from: '—',
+        to: '—',
+        date,
+        dayName: DAYS[dObj.getDay()],
+        time,
+        isReturn: false
+      });
+    }
+
+    if (hasReturn) {
+      const rObj = parseDateLocal(returnDate);
+      if (isBlock) {
+        db.blockBookings.push({
+          id: 'blk_' + Date.now() + '_2',
+          name,
+          from: '—',
+          to: '—',
+          dayOfWeek: rObj.getDay(),
+          dayName: DAYS[rObj.getDay()],
+          startDate: returnDate,
+          time: returnTime,
+          isReturn: true,
+          cancelledDates: []
+        });
+      } else {
+        db.singleBookings.push({
+          id: 'sng_' + Date.now() + '_2',
+          name,
+          from: '—',
+          to: '—',
+          date: returnDate,
+          dayName: DAYS[rObj.getDay()],
+          time: returnTime,
+          isReturn: true
+        });
+      }
+    }
+
+    saveDB();
+    resetForm();
+    closeNewBookingForm();
+    const timeNote = time ? ' at ' + time : '';
+    showBanner('✅ Saved ' + (isBlock ? 'Weekly Block' : 'Booking') + ' for ' + name + ' (' + date + timeNote + ')' + (hasReturn ? ' (+ Return)' : '') + '.', false);
+  }
+
+  function resetForm() {
+    document.getElementById('bookingForm').reset();
+    document.getElementById('returnFields').style.display = 'none';
+    document.getElementById('micStatus').textContent = '';
+    const today = getTodayStr();
+    document.getElementById('bookDate').value = today;
+    updateDayDisplay('bookDate', 'bookDayDisplay');
+  }
+
+  function getBookingsForDate(dateStr) {
+    const targetDate = parseDateLocal(dateStr);
+    const dow = targetDate.getDay();
+
+    const singles = db.singleBookings
+      .filter(b => b.date === dateStr)
+      .map(b => Object.assign({}, b, { type: 'SINGLE', instanceKey: b.id + '_' + dateStr }));
+
+    const blocks = db.blockBookings
+      .filter(b => b.dayOfWeek === dow && b.startDate <= dateStr && !(b.cancelledDates || []).includes(dateStr))
+      .map(b => ({
+        id: b.id,
+        name: b.name,
+        from: b.from,
+        to: b.to,
+        date: dateStr,
+        dayName: b.dayName,
+        time: b.time,
+        isReturn: b.isReturn,
+        type: 'BLOCK',
+        instanceKey: b.id + '_' + dateStr
+      }));
+
+    return singles.concat(blocks).sort((a, b) => {
+      if (!a.time && !b.time) return 0;
+      if (!a.time) return 1;
+      if (!b.time) return -1;
+      return a.time.localeCompare(b.time);
+    });
+  }
+
+  function cancelSingleOccurrence(id, type, dateStr) {
+    if (type === 'SINGLE') {
+      const target = db.singleBookings.find(b => b.id === id);
+      const label = target ? (target.name + ' (' + target.dayName + ' ' + target.date + (target.time ? ' at ' + target.time : '') + ')') : 'this booking';
+      if (!confirm('Cancel booking for ' + label + '?')) return;
+      db.singleBookings = db.singleBookings.filter(b => b.id !== id);
+      saveDB();
+      showBanner('🗑️ Cancelled single booking for ' + label + '.', false);
+    } else {
+      const choice = confirm(
+        'This is a WEEKLY BLOCK booking.\n\n' +
+        'Click OK to cancel ONLY for ' + dateStr + '.\n' +
+        '(To cancel all future weeks permanently, use "Cancel Block" in Block Bookings or Cancel Bookings.)'
+      );
+      if (!choice) return;
+      const blk = db.blockBookings.find(b => b.id === id);
+      if (blk) {
+        if (!blk.cancelledDates) blk.cancelledDates = [];
+        if (!blk.cancelledDates.includes(dateStr)) {
+          blk.cancelledDates.push(dateStr);
+        }
+        saveDB();
+        showBanner('🗑️ Skipped ' + blk.name + '\'s block booking for ' + dateStr + ' only.', false);
+      }
+    }
+  }
+
+  function skipSpecificBlockDate(id) {
+    const blk = db.blockBookings.find(b => b.id === id);
+    if (!blk) return;
+    const dateInput = prompt(
+      'Enter the specific date (YYYY-MM-DD) to skip ' + blk.name + '\'s ' + blk.dayName + (blk.time ? ' ' + blk.time : '') + ' block booking:',
+      getTodayStr()
+    );
+    if (!dateInput) return;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dateInput.trim())) {
+      playDuplicateBeep();
+      alert('Invalid date format. Please use YYYY-MM-DD (e.g. 2026-12-08).');
+      return;
+    }
+    const cleanDate = dateInput.trim();
+    const dObj = parseDateLocal(cleanDate);
+    if (dObj.getDay() !== blk.dayOfWeek) {
+      playDuplicateBeep();
+      alert('Date mismatch: ' + cleanDate + ' is a ' + DAYS[dObj.getDay()] + ', but this block booking runs on ' + blk.dayName + 's.');
+      return;
+    }
+    if (!blk.cancelledDates) blk.cancelledDates = [];
+    if (!blk.cancelledDates.includes(cleanDate)) {
+      blk.cancelledDates.push(cleanDate);
+    }
+    saveDB();
+    showBanner('🗑️ Cancelled ' + blk.name + '\'s block booking for ' + cleanDate + ' only.', false);
+  }
+
+  function deleteBlockPermanently(id) {
+    const blk = db.blockBookings.find(b => b.id === id);
+    const label = blk ? (blk.name + ' (Every ' + blk.dayName + (blk.time ? ' at ' + blk.time : '') + ')') : 'this weekly block booking';
+    if (!confirm('Cancel ' + label + ' permanently for all future weeks?')) return;
+    db.blockBookings = db.blockBookings.filter(b => b.id !== id);
+    saveDB();
+    showBanner('🗑️ Permanently cancelled weekly block booking: ' + label + '.', false);
+  }
+
+  function purgePastBookings() {
+    const todayStr = getTodayStr();
+    const pastCount = db.singleBookings.filter(b => b.date < todayStr).length;
+    if (pastCount === 0) {
+      showBanner('ℹ️ No past single bookings to clear.', false);
+      return;
+    }
+    if (!confirm('Delete ' + pastCount + ' past single booking(s) dated before today (' + todayStr + ')?')) return;
+    db.singleBookings = db.singleBookings.filter(b => b.date >= todayStr);
+    saveDB();
+    showBanner('🧹 Cleared ' + pastCount + ' past single booking(s).', false);
+  }
+
+  function editBlockTime(id) {
+    const blk = db.blockBookings.find(b => b.id === id);
+    if (!blk) return;
+    const newTime = prompt('Enter new time (HH:MM, 24-hour format, or leave blank) for ' + blk.name + ' (' + blk.dayName + 's):', blk.time || '');
+    if (newTime === null) return;
+    const trimmed = newTime.trim();
+    if (trimmed && !/^\d{2}:\d{2}$/.test(trimmed)) {
+      playDuplicateBeep();
+      alert('Invalid time format. Use HH:MM (e.g. 09:30) or leave blank.');
+      return;
+    }
+    if (trimmed) {
+      const conflict = db.blockBookings.find(b => b.id !== id && b.dayOfWeek === blk.dayOfWeek && b.time === trimmed);
+      if (conflict) {
+        playDuplicateBeep();
+        showBanner('🚨 DUPLICATE: ' + blk.dayName + ' at ' + trimmed + ' is already block booked for ' + conflict.name + '!', true);
+        return;
+      }
+    }
+    blk.time = trimmed;
+    saveDB();
+    showBanner('✅ Updated block booking for ' + blk.name + ' (' + blk.dayName + 's' + (trimmed ? ' at ' + trimmed : ' — no fixed time') + ').', false);
+  }
+
+  function makeBtn(label, className, onClick) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = className;
+    btn.textContent = label;
+    btn.addEventListener('click', onClick);
+    return btn;
+  }
+
+  function renderDateTable(containerId, dateStr) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = '';
+    const list = getBookingsForDate(dateStr);
+    const now = new Date();
+    const todayStr = getTodayStr();
+
+    if (list.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-msg';
+      empty.textContent = 'No bookings scheduled for ' + formatDisplayDate(dateStr) + '.';
+      container.appendChild(empty);
+      return;
+    }
+
+    const table = document.createElement('table');
+    const thead = document.createElement('thead');
+    thead.innerHTML = '<tr><th>Time</th><th>Day &amp; Date</th><th>Name &amp; Job Details</th><th>Type</th><th>Action</th></tr>';
+    table.appendChild(thead);
+
+    const tbody = document.createElement('tbody');
+    list.forEach(item => {
+      let isDueSoon = false;
+      if (dateStr === todayStr && item.time) {
+        const hm = item.time.split(':').map(Number);
+        const callTime = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hm[0], hm[1], 0);
+        const diffMins = (callTime - now) / 60000;
+        if (diffMins >= 0 && diffMins <= 15) isDueSoon = true;
+      }
+
+      const tr = document.createElement('tr');
+
+      const tdTime = document.createElement('td');
+      tdTime.style.cssText = 'font-weight:800; font-size:1.05rem; color: var(--accent); white-space:nowrap;';
+      if (item.time) {
+        tdTime.textContent = item.time + ' ';
+        if (isDueSoon) {
+          const dueTag = document.createElement('span');
+          dueTag.className = 'tag tag-due';
+          dueTag.textContent = 'DUE SOON';
+          tdTime.appendChild(dueTag);
+        }
+      } else {
+        const anySpan = document.createElement('span');
+        anySpan.style.cssText = 'color:var(--text-muted); font-size:0.85rem; font-weight:400;';
+        anySpan.textContent = 'Anytime';
+        tdTime.appendChild(anySpan);
+      }
+
+      const tdDate = document.createElement('td');
+      tdDate.style.whiteSpace = 'nowrap';
+      tdDate.appendChild(document.createTextNode(item.dayName));
+      tdDate.appendChild(document.createElement('br'));
+      const subDate = document.createElement('span');
+      subDate.style.cssText = 'font-size:0.8rem; color:var(--text-muted);';
+      subDate.textContent = item.date;
+      tdDate.appendChild(subDate);
+
+      const tdDetails = document.createElement('td');
+      tdDetails.className = 'details-cell';
+      tdDetails.textContent = formatDetails(item);
+
+      const tdType = document.createElement('td');
+      tdType.style.whiteSpace = 'nowrap';
+      const typeTag = document.createElement('span');
+      typeTag.className = 'tag ' + (item.type === 'BLOCK' ? 'tag-block' : 'tag-single');
+      typeTag.textContent = item.type === 'BLOCK' ? 'Block' : 'Single';
+      tdType.appendChild(typeTag);
+      if (item.isReturn) {
+        tdType.appendChild(document.createTextNode(' '));
+        const retTag = document.createElement('span');
+        retTag.className = 'tag tag-return';
+        retTag.textContent = 'Return';
+        tdType.appendChild(retTag);
+      }
+
+      const tdAction = document.createElement('td');
+      tdAction.appendChild(makeBtn('Cancel', 'btn btn-danger', () => {
+        cancelSingleOccurrence(item.id, item.type, item.date);
+      }));
+
+      tr.appendChild(tdTime);
+      tr.appendChild(tdDate);
+      tr.appendChild(tdDetails);
+      tr.appendChild(tdType);
+      tr.appendChild(tdAction);
+      tbody.appendChild(tr);
+    });
+
+    table.appendChild(tbody);
+    container.appendChild(table);
+  }
+
+  function renderBlocksTable() {
+    const container = document.getElementById('blocksTableContainer');
+    container.innerHTML = '';
+    if (db.blockBookings.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-msg';
+      empty.textContent = 'No active weekly block bookings.';
+      container.appendChild(empty);
+      return;
+    }
+
+    const sorted = db.blockBookings.slice().sort((a, b) => {
+      const da = a.dayOfWeek === 0 ? 7 : a.dayOfWeek;
+      const db_ = b.dayOfWeek === 0 ? 7 : b.dayOfWeek;
+      if (da !== db_) return da - db_;
+      return (a.time || '99:99').localeCompare(b.time || '99:99');
+    });
+
+    const table = document.createElement('table');
+    const thead = document.createElement('thead');
+    thead.innerHTML = '<tr><th>Every Day</th><th>Time</th><th>Name &amp; Job Details</th><th>Starts</th><th>Actions</th></tr>';
+    table.appendChild(thead);
+
+    const tbody = document.createElement('tbody');
+    sorted.forEach(b => {
+      const tr = document.createElement('tr');
+
+      const tdDay = document.createElement('td');
+      tdDay.style.cssText = 'font-weight:700; color:var(--accent); white-space:nowrap;';
+      tdDay.textContent = b.dayName + 's';
+
+      const tdTime = document.createElement('td');
+      tdTime.style.cssText = 'font-weight:800; white-space:nowrap;';
+      if (b.time) {
+        tdTime.textContent = b.time;
+      } else {
+        const anySpan = document.createElement('span');
+        anySpan.style.cssText = 'color:var(--text-muted); font-weight:400;';
+        anySpan.textContent = 'Anytime';
+        tdTime.appendChild(anySpan);
+      }
+
+      const tdDetails = document.createElement('td');
+      tdDetails.className = 'details-cell';
+      tdDetails.textContent = formatDetails(b);
+      if (b.isReturn) {
+        tdDetails.appendChild(document.createTextNode(' '));
+        const retTag = document.createElement('span');
+        retTag.className = 'tag tag-return';
+        retTag.textContent = 'Return';
+        tdDetails.appendChild(retTag);
+      }
+
+      const tdStart = document.createElement('td');
+      tdStart.style.cssText = 'font-size:0.85rem; color:var(--text-muted); white-space:nowrap;';
+      tdStart.textContent = b.startDate;
+
+      const tdActions = document.createElement('td');
+      tdActions.style.cssText = 'display:flex; gap:6px; flex-wrap:wrap;';
+      tdActions.appendChild(makeBtn('Edit Time', 'btn btn-secondary btn-sm', () => editBlockTime(b.id)));
+      tdActions.appendChild(makeBtn('Cancel Block', 'btn btn-danger', () => deleteBlockPermanently(b.id)));
+
+      tr.appendChild(tdDay);
+      tr.appendChild(tdTime);
+      tr.appendChild(tdDetails);
+      tr.appendChild(tdStart);
+      tr.appendChild(tdActions);
+      tbody.appendChild(tr);
+    });
+
+    table.appendChild(tbody);
+    container.appendChild(table);
+  }
+
+  function renderCancelViews() {
+    const searchEl = document.getElementById('cancelSearchInput');
+    const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
+
+    const blocksContainer = document.getElementById('cancelBlocksContainer');
+    blocksContainer.innerHTML = '';
+
+    const filteredBlocks = db.blockBookings.slice()
+      .filter(b => !q ||
+        formatDetails(b).toLowerCase().includes(q) ||
+        b.dayName.toLowerCase().includes(q) ||
+        (b.time || '').includes(q)
+      )
+      .sort((a, b) => {
+        const da = a.dayOfWeek === 0 ? 7 : a.dayOfWeek;
+        const db_ = b.dayOfWeek === 0 ? 7 : b.dayOfWeek;
+        if (da !== db_) return da - db_;
+        return (a.time || '99:99').localeCompare(b.time || '99:99');
+      });
+
+    if (filteredBlocks.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-msg';
+      empty.textContent = 'No matching weekly block bookings found.';
+      blocksContainer.appendChild(empty);
+    } else {
+      const bTable = document.createElement('table');
+      const bThead = document.createElement('thead');
+      bThead.innerHTML = '<tr><th>Every Day</th><th>Time</th><th>Name &amp; Job Details</th><th>Cancel Options</th></tr>';
+      bTable.appendChild(bThead);
+      const bTbody = document.createElement('tbody');
+
+      filteredBlocks.forEach(b => {
+        const tr = document.createElement('tr');
+        const tdDay = document.createElement('td');
+        tdDay.style.cssText = 'font-weight:700; color:var(--accent); white-space:nowrap;';
+        tdDay.textContent = b.dayName + 's';
+
+        const tdTime = document.createElement('td');
+        tdTime.style.cssText = 'font-weight:800; white-space:nowrap;';
+        if (b.time) {
+          tdTime.textContent = b.time;
+        } else {
+          const anySpan = document.createElement('span');
+          anySpan.style.cssText = 'color:var(--text-muted); font-weight:400;';
+          anySpan.textContent = 'Anytime';
+          tdTime.appendChild(anySpan);
+        }
+
+        const tdDetails = document.createElement('td');
+        tdDetails.className = 'details-cell';
+        tdDetails.textContent = formatDetails(b);
+        if (b.isReturn) {
+          tdDetails.appendChild(document.createTextNode(' '));
+          const retTag = document.createElement('span');
+          retTag.className = 'tag tag-return';
+          retTag.textContent = 'Return';
+          tdDetails.appendChild(retTag);
+        }
+        const skipped = b.cancelledDates || [];
+        if (skipped.length > 0) {
+          const skDiv = document.createElement('div');
+          skDiv.style.cssText = 'font-size:0.78rem; color:var(--text-muted); font-weight:400;';
+          skDiv.textContent = 'Skipped dates: ' + skipped.join(', ');
+          tdDetails.appendChild(skDiv);
+        }
+
+        const tdOpts = document.createElement('td');
+        tdOpts.style.cssText = 'display:flex; gap:6px; flex-wrap:wrap;';
+        tdOpts.appendChild(makeBtn('Skip 1 Date', 'btn btn-secondary btn-sm', () => skipSpecificBlockDate(b.id)));
+        tdOpts.appendChild(makeBtn('Cancel Entire Block', 'btn btn-danger', () => deleteBlockPermanently(b.id)));
+
+        tr.appendChild(tdDay);
+        tr.appendChild(tdTime);
+        tr.appendChild(tdDetails);
+        tr.appendChild(tdOpts);
+        bTbody.appendChild(tr);
+      });
+
+      bTable.appendChild(bTbody);
+      blocksContainer.appendChild(bTable);
+    }
+
+    const singlesContainer = document.getElementById('cancelSinglesContainer');
+    singlesContainer.innerHTML = '';
+
+    const filteredSingles = db.singleBookings.slice()
+      .filter(b => !q ||
+        formatDetails(b).toLowerCase().includes(q) ||
+        b.date.includes(q) ||
+        b.dayName.toLowerCase().includes(q) ||
+        (b.time || '').includes(q)
+      )
+      .sort((a, b) => a.date.localeCompare(b.date) || (a.time || '99:99').localeCompare(b.time || '99:99'));
+
+    if (filteredSingles.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-msg';
+      empty.textContent = 'No matching single bookings found.';
+      singlesContainer.appendChild(empty);
+    } else {
+      const sTable = document.createElement('table');
+      const sThead = document.createElement('thead');
+      sThead.innerHTML = '<tr><th>Date &amp; Day</th><th>Time</th><th>Name &amp; Job Details</th><th>Action</th></tr>';
+      sTable.appendChild(sThead);
+      const sTbody = document.createElement('tbody');
+
+      filteredSingles.forEach(b => {
+        const tr = document.createElement('tr');
+        const tdDate = document.createElement('td');
+        tdDate.style.whiteSpace = 'nowrap';
+        const strong = document.createElement('strong');
+        strong.textContent = b.date;
+        tdDate.appendChild(strong);
+        const daySpan = document.createElement('span');
+        daySpan.style.color = 'var(--text-muted)';
+        daySpan.textContent = ' (' + b.dayName + ')';
+        tdDate.appendChild(daySpan);
+
+        const tdTime = document.createElement('td');
+        tdTime.style.cssText = 'font-weight:800; color:var(--accent); white-space:nowrap;';
+        if (b.time) {
+          tdTime.textContent = b.time;
+        } else {
+          const anySpan = document.createElement('span');
+          anySpan.style.cssText = 'color:var(--text-muted); font-weight:400;';
+          anySpan.textContent = 'Anytime';
+          tdTime.appendChild(anySpan);
+        }
+
+        const tdDetails = document.createElement('td');
+        tdDetails.className = 'details-cell';
+        tdDetails.textContent = formatDetails(b);
+        if (b.isReturn) {
+          tdDetails.appendChild(document.createTextNode(' '));
+          const retTag = document.createElement('span');
+          retTag.className = 'tag tag-return';
+          retTag.textContent = 'Return';
+          tdDetails.appendChild(retTag);
+        }
+
+        const tdAction = document.createElement('td');
+        tdAction.appendChild(makeBtn('Cancel Booking', 'btn btn-danger', () => {
+          cancelSingleOccurrence(b.id, 'SINGLE', b.date);
+        }));
+
+        tr.appendChild(tdDate);
+        tr.appendChild(tdTime);
+        tr.appendChild(tdDetails);
+        tr.appendChild(tdAction);
+        sTbody.appendChild(tr);
+      });
+
+      sTable.appendChild(sTbody);
+      singlesContainer.appendChild(sTable);
+    }
+  }
+
+  function checkUpcomingCalls() {
+    const now = new Date();
+    const todayStr = getTodayStr();
+    const todaysList = getBookingsForDate(todayStr);
+
+    let nextCall = null;
+    let minDiff = Infinity;
+
+    todaysList.forEach(item => {
+      if (!item.time) return;
+      const hm = item.time.split(':').map(Number);
+      const callTime = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hm[0], hm[1], 0);
+      const diffMins = (callTime - now) / 60000;
+
+      if (diffMins >= -1 && diffMins < minDiff) {
+        minDiff = diffMins;
+        nextCall = Object.assign({}, item, { diffMins: Math.ceil(diffMins) });
+      }
+
+      if (diffMins > 0 && diffMins <= 15 && !db.notifiedIds.includes(item.instanceKey)) {
+        db.notifiedIds.push(item.instanceKey);
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
+        playReminderChime();
+        showBanner(
+          '⏰ NEXT CALL IN ' + Math.ceil(diffMins) + ' MINS (' + item.time + '): ' + formatDetails(item),
+          false
+        );
+      }
+    });
+
+    const nextBox = document.getElementById('nextCallBox');
+    nextBox.innerHTML = '';
+
+    if (nextCall) {
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;';
+
+      const left = document.createElement('div');
+      const timeSpan = document.createElement('span');
+      timeSpan.style.cssText = 'font-size:1.3rem; font-weight:800; color:var(--accent);';
+      timeSpan.textContent = nextCall.time;
+      left.appendChild(timeSpan);
+      left.appendChild(document.createTextNode(' '));
+
+      if (nextCall.diffMins <= 0) {
+        const dueSpan = document.createElement('span');
+        dueSpan.style.cssText = 'color:var(--danger); font-weight:800;';
+        dueSpan.textContent = '(DUE NOW)';
+        left.appendChild(dueSpan);
+      } else {
+        const minLabel = nextCall.diffMins === 1 ? 'min' : 'mins';
+        left.appendChild(document.createTextNode('(in ' + nextCall.diffMins + ' ' + minLabel + ')'));
+      }
+
+      left.appendChild(document.createTextNode(' — '));
+      const strongName = document.createElement('strong');
+      strongName.textContent = formatDetails(nextCall);
+      left.appendChild(strongName);
+
+      const right = document.createElement('div');
+      const badge = document.createElement('span');
+      badge.className = 'tag ' + (nextCall.type === 'BLOCK' ? 'tag-block' : 'tag-single');
+      badge.textContent = nextCall.type === 'BLOCK' ? 'Block Booking' : 'Single';
+      right.appendChild(badge);
+
+      wrap.appendChild(left);
+      wrap.appendChild(right);
+      nextBox.appendChild(wrap);
+    } else {
+      const anytimeCount = todaysList.filter(i => !i.time).length;
+      const muted = document.createElement('span');
+      muted.style.color = 'var(--text-muted)';
+      muted.textContent = anytimeCount > 0
+        ? ('No timed calls remaining today (' + anytimeCount + ' untimed entry/entries in Reports).')
+        : 'No remaining calls scheduled for today.';
+      nextBox.appendChild(muted);
+    }
+  }
+
+  function sendToWhatsApp(scope) {
+    const todayStr = getTodayStr();
+    const tomorrowStr = getTomorrowStr();
+    const lines = [];
+
+    if (scope === 'today') {
+      const list = getBookingsForDate(todayStr);
+      lines.push("*SWIFTCABS — TODAY'S CALLS*");
+      lines.push('_' + formatDisplayDate(todayStr) + '_');
+      lines.push('');
+      if (list.length === 0) {
+        lines.push('No bookings scheduled.');
+      } else {
+        list.forEach((b, idx) => {
+          const tags = [b.type === 'BLOCK' ? 'BLOCK' : '', b.isReturn ? 'RETURN' : ''].filter(Boolean).join('/');
+          lines.push((idx + 1) + '. *' + (b.time || 'Anytime') + '* — ' + formatDetails(b) + (tags ? ' [' + tags + ']' : ''));
+        });
+      }
+    } else if (scope === 'tomorrow') {
+      const list = getBookingsForDate(tomorrowStr);
+      lines.push("*SWIFTCABS — TOMORROW'S CALLS*");
+      lines.push('_' + formatDisplayDate(tomorrowStr) + '_');
+      lines.push('');
+      if (list.length === 0) {
+        lines.push('No bookings scheduled.');
+      } else {
+        list.forEach((b, idx) => {
+          const tags = [b.type === 'BLOCK' ? 'BLOCK' : '', b.isReturn ? 'RETURN' : ''].filter(Boolean).join('/');
+          lines.push((idx + 1) + '. *' + (b.time || 'Anytime') + '* — ' + formatDetails(b) + (tags ? ' [' + tags + ']' : ''));
+        });
+      }
+    } else if (scope === 'blocks') {
+      lines.push('*SWIFTCABS — WEEKLY BLOCK BOOKINGS*');
+      lines.push('');
+      if (db.blockBookings.length === 0) {
+        lines.push('No active block bookings.');
+      } else {
+        const sorted = db.blockBookings.slice().sort((a, b) => {
+          const da = a.dayOfWeek === 0 ? 7 : a.dayOfWeek;
+          const db_ = b.dayOfWeek === 0 ? 7 : b.dayOfWeek;
+          if (da !== db_) return da - db_;
+          return (a.time || '99:99').localeCompare(b.time || '99:99');
+        });
+        sorted.forEach((b, idx) => {
+          lines.push((idx + 1) + '. *' + b.dayName + 's ' + (b.time || '(Anytime)') + '* — ' + formatDetails(b) + (b.isReturn ? ' [RETURN]' : ''));
+        });
+      }
+    }
+
+    const message = lines.join('\n');
+    const waUrl = 'https://wa.me/?text=' + encodeURIComponent(message);
+    window.open(waUrl, '_blank');
+  }
+
+  function buildPlainReportText(scope) {
+    const todayStr = getTodayStr();
+    const tomorrowStr = getTomorrowStr();
+    const lines = [];
+
+    if (scope === 'today') {
+      const list = getBookingsForDate(todayStr);
+      lines.push('TAXI BOOKINGS — TODAY (' + formatDisplayDate(todayStr) + ')');
+      lines.push('==================================================');
+      if (list.length === 0) lines.push('No bookings scheduled.');
+      list.forEach(b => {
+        lines.push((b.time || 'Anytime') + ' | ' + formatDetails(b) + ' [' + b.type + (b.isReturn ? '/RETURN' : '') + ']');
+      });
+    } else if (scope === 'tomorrow') {
+      const list = getBookingsForDate(tomorrowStr);
+      lines.push('TAXI BOOKINGS — TOMORROW (' + formatDisplayDate(tomorrowStr) + ')');
+      lines.push('==================================================');
+      if (list.length === 0) lines.push('No bookings scheduled.');
+      list.forEach(b => {
+        lines.push((b.time || 'Anytime') + ' | ' + formatDetails(b) + ' [' + b.type + (b.isReturn ? '/RETURN' : '') + ']');
+      });
+    } else if (scope === 'blocks') {
+      lines.push('WEEKLY BLOCK BOOKINGS LIST (Generated ' + todayStr + ')');
+      lines.push('==================================================');
+      if (db.blockBookings.length === 0) lines.push('No active block bookings.');
+      const sorted = db.blockBookings.slice().sort((a, b) => (a.dayOfWeek || 7) - (b.dayOfWeek || 7) || (a.time || '99:99').localeCompare(b.time || '99:99'));
+      sorted.forEach(b => {
+        lines.push('Every ' + b.dayName + (b.time ? ' at ' + b.time : ' (Anytime)') + ' | ' + formatDetails(b) + ' (Starts: ' + b.startDate + ')');
+      });
+    }
+    return lines.join('\n');
+  }
+
+  function showPlainReport(scope) {
+    document.getElementById('plainReportOutput').textContent = buildPlainReportText(scope);
+  }
+
+  function copyTextToClipboard(text, bannerMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        showBanner(bannerMsg, false);
+      }).catch(() => {
+        fallbackCopy(text, bannerMsg);
+      });
+    } else {
+      fallbackCopy(text, bannerMsg);
+    }
+  }
+
+  function fallbackCopy(text, bannerMsg) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    showBanner(bannerMsg, false);
+  }
+
+  function copyPlainReport(scope) {
+    copyTextToClipboard(buildPlainReportText(scope), '📋 Plain text report copied to clipboard!');
+  }
+
+  function copyCurrentPlainBox() {
+    copyTextToClipboard(document.getElementById('plainReportOutput').textContent, '📋 Report text copied to clipboard!');
+  }
+
+  function downloadCSV(scope) {
+    const todayStr = getTodayStr();
+    const tomorrowStr = getTomorrowStr();
+    const rows = [['Booking Type', 'Day', 'Date / Starts', 'Time', 'Name & Job Details', 'Return Leg']];
+    const filename = 'taxi_bookings_' + scope + '_' + todayStr + '.csv';
+
+    if (scope === 'today') {
+      getBookingsForDate(todayStr).forEach(b => {
+        rows.push([b.type, b.dayName, b.date, b.time || 'Anytime', formatDetails(b), b.isReturn ? 'Yes' : 'No']);
+      });
+    } else if (scope === 'tomorrow') {
+      getBookingsForDate(tomorrowStr).forEach(b => {
+        rows.push([b.type, b.dayName, b.date, b.time || 'Anytime', formatDetails(b), b.isReturn ? 'Yes' : 'No']);
+      });
+    } else if (scope === 'blocks') {
+      db.blockBookings.forEach(b => {
+        rows.push(['WEEKLY BLOCK', b.dayName, b.startDate, b.time || 'Anytime', formatDetails(b), b.isReturn ? 'Yes' : 'No']);
+      });
+    } else if (scope === 'all') {
+      db.singleBookings.filter(b => b.date >= todayStr).forEach(b => {
+        rows.push(['SINGLE', b.dayName, b.date, b.time || 'Anytime', formatDetails(b), b.isReturn ? 'Yes' : 'No']);
+      });
+      db.blockBookings.forEach(b => {
+        rows.push(['WEEKLY BLOCK', b.dayName, b.startDate, b.time || 'Anytime', formatDetails(b), b.isReturn ? 'Yes' : 'No']);
+      });
+    }
+
+    const csvContent = rows.map(r => r.map(cell => '"' + String(cell).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function exportJSONBackup() {
+    const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'taxi_database_backup_' + getTodayStr() + '.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function importJSONBackup(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function (e) {
+      try {
+        const imported = JSON.parse(e.target.result);
+        if (imported && Array.isArray(imported.singleBookings) && Array.isArray(imported.blockBookings)) {
+          db = {
+            singleBookings: imported.singleBookings,
+            blockBookings: imported.blockBookings,
+            notifiedIds: Array.isArray(imported.notifiedIds) ? imported.notifiedIds : []
+          };
+          saveDB();
+          showBanner('✅ Database backup restored successfully!', false);
+        } else {
+          alert('Invalid backup file.');
+        }
+      } catch (err) {
+        alert('Could not read backup file.');
+      }
+    };
+    reader.readAsText(file);
+    event.target.value = '';
+  }
+
+  function showBanner(msg, isError) {
+    const banner = document.getElementById('alertBanner');
+    const text = document.getElementById('alertBannerText');
+    text.textContent = msg;
+    banner.className = isError ? 'error-banner' : '';
+    banner.style.display = 'flex';
+  }
+
+  function dismissBanner() {
+    document.getElementById('alertBanner').style.display = 'none';
+  }
+
+  function switchTab(tabId, btn) {
+    document.querySelectorAll('#page-reports .section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('#page-reports .tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+    refreshAllViews();
+  }
+
+  function refreshAllViews() {
+    const todayStr = getTodayStr();
+    const tomorrowStr = getTomorrowStr();
+
+    document.getElementById('todayHeaderDate').textContent = formatDisplayDate(todayStr);
+    document.getElementById('tomorrowHeaderDate').textContent = formatDisplayDate(tomorrowStr);
+
+    const todayList = getBookingsForDate(todayStr);
+    const tomorrowList = getBookingsForDate(tomorrowStr);
+
+    document.getElementById('homeTodayBadge').textContent = todayList.length;
+    document.getElementById('countToday').textContent = todayList.length;
+    document.getElementById('countTomorrow').textContent = tomorrowList.length;
+    document.getElementById('countBlocks').textContent = db.blockBookings.length;
+
+    renderDateTable('todayTableContainer', todayStr);
+    renderDateTable('tomorrowTableContainer', tomorrowStr);
+    renderBlocksTable();
+    renderCancelViews();
+    checkUpcomingCalls();
+  }
+
+  function updateClock() {
+    const now = new Date();
+    const timeStr = now.toTimeString().split(' ')[0];
+    const dateStr = formatDisplayDate(formatDateLocal(now));
+    document.getElementById('liveClock').textContent = timeStr;
+    document.getElementById('liveDate').textContent = dateStr;
+    const mini = document.getElementById('reportsMiniClock');
+    if (mini) mini.textContent = dateStr + ' • ' + timeStr;
+  }
+
+  function bindEvents() {
+    document.getElementById('btnTestSound').addEventListener('click', testAlertSound);
+    document.getElementById('btnLockNow').addEventListener('click', () => {
+      if (!authState.pin) {
+        openLockScreen('setup');
+      } else {
+        openLockScreen('unlock');
+      }
+    });
+
+    document.querySelectorAll('#pinPad [data-digit]').forEach(btn => {
+      btn.addEventListener('click', () => handlePinDigit(btn.getAttribute('data-digit')));
+    });
+    document.getElementById('btnPinClear').addEventListener('click', () => {
+      pinEntry = '';
+      renderPinDots();
+    });
+    document.getElementById('btnPinBack').addEventListener('click', () => {
+      pinEntry = pinEntry.slice(0, -1);
+      renderPinDots();
+    });
+    document.getElementById('btnBioUnlock').addEventListener('click', unlockWithFingerprint);
+    document.getElementById('btnSkipPinSetup').addEventListener('click', closeLockScreen);
+
+    document.getElementById('btnSetPin').addEventListener('click', () => openLockScreen('setup'));
+    document.getElementById('btnRegisterBio').addEventListener('click', registerFingerprint);
+    document.getElementById('btnDisableLock').addEventListener('click', disableAppLock);
+
+    document.getElementById('btnDismissBanner').addEventListener('click', dismissBanner);
+    document.getElementById('btnOpenNewBooking').addEventListener('click', openNewBookingForm);
+    document.getElementById('btnGoReports').addEventListener('click', goToReportsPage);
+    document.getElementById('btnCloseNewBooking').addEventListener('click', closeNewBookingForm);
+    document.getElementById('btnClearForm').addEventListener('click', resetForm);
+    document.getElementById('btnBackHome').addEventListener('click', goToHomePage);
+    document.getElementById('btnPurgePast').addEventListener('click', purgePastBookings);
+    document.getElementById('btnCopyPlainBox').addEventListener('click', copyCurrentPlainBox);
+    document.getElementById('btnExportJSON').addEventListener('click', exportJSONBackup);
+    document.getElementById('inputImportJSON').addEventListener('change', importJSONBackup);
+
+    document.getElementById('bookingForm').addEventListener('submit', handleBookingSubmit);
+    document.getElementById('bookDate').addEventListener('change', () => updateDayDisplay('bookDate', 'bookDayDisplay'));
+    document.getElementById('hasReturn').addEventListener('change', toggleReturnFields);
+    document.getElementById('returnDate').addEventListener('change', () => updateDayDisplay('returnDate', 'returnDayDisplay'));
+    document.getElementById('cancelSearchInput').addEventListener('input', renderCancelViews);
+
+    document.querySelectorAll('#page-reports .tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab'), btn));
+    });
+
+    document.querySelectorAll('[data-wa]').forEach(btn => {
+      btn.addEventListener('click', () => sendToWhatsApp(btn.getAttribute('data-wa')));
+    });
+
+    document.querySelectorAll('[data-csv]').forEach(btn => {
+      btn.addEventListener('click', () => downloadCSV(btn.getAttribute('data-csv')));
+    });
+
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', () => copyPlainReport(btn.getAttribute('data-copy')));
+    });
+
+    document.querySelectorAll('[data-plain]').forEach(btn => {
+      btn.addEventListener('click', () => showPlainReport(btn.getAttribute('data-plain')));
+    });
+  }
+
+  function init() {
+    loadAuth();
+    updateSecurityStatusText();
+    loadDB();
+    bindEvents();
+    initSpeechRecognition();
+    resetForm();
+    updateClock();
+    refreshAllViews();
+    showPlainReport('today');
+
+    if (authState.pin) {
+      openLockScreen('unlock');
+    }
+
+    setInterval(() => {
+      updateClock();
+      checkUpcomingCalls();
+    }, 1000);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
