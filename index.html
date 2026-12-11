@@ -29,8 +29,8 @@
   body {
     background-color: var(--bg);
     color: var(--text);
-    line-height: 1.5;
-    padding-bottom: 60px;
+    line-height: 1.45;
+    padding-bottom: 36px;
   }
 
   /* LOCK OVERLAY */
@@ -128,38 +128,47 @@
 
   header {
     background-color: var(--surface);
-    border-bottom: 2px solid var(--accent);
-    padding: 14px 20px;
+    border-bottom: 1px solid var(--accent);
+    padding: 6px 12px;
     display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
     position: sticky;
     top: 0;
     z-index: 100;
+    min-height: 40px;
   }
 
   .brand {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 8px;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
   }
 
   .brand-badge {
     background: var(--accent);
     color: var(--accent-text);
     font-weight: 800;
-    padding: 6px 12px;
-    border-radius: 6px;
-    letter-spacing: 0.5px;
-    font-size: 1.15rem;
+    padding: 3px 8px;
+    border-radius: 5px;
+    letter-spacing: 0.4px;
+    font-size: 0.88rem;
   }
 
   .container {
     max-width: 1100px;
-    margin: 20px auto;
-    padding: 0 16px;
+    margin: 10px auto 0;
+    padding: 0 12px;
   }
 
   .page-view { display: none; }
@@ -169,33 +178,38 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 20px 16px 24px;
+    padding: 22px 16px 26px;
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 14px;
+    min-height: calc(100vh - 195px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
 
   .hero-clock {
-    font-size: 2.2rem;
+    font-size: clamp(2.5rem, 8vw, 4rem);
     font-weight: 800;
     color: var(--accent);
     font-variant-numeric: tabular-nums;
-    line-height: 1.1;
+    line-height: 1.05;
     letter-spacing: 1px;
   }
 
   .hero-date {
-    font-size: 1.05rem;
+    font-size: clamp(1.05rem, 2.5vw, 1.3rem);
     font-weight: 600;
     color: var(--text-muted);
-    margin-top: 4px;
-    margin-bottom: 20px;
+    margin-top: 6px;
+    margin-bottom: 24px;
   }
 
   .hero-actions {
     display: grid;
     grid-template-columns: 1fr;
     gap: 14px;
-    max-width: 680px;
+    max-width: 780px;
+    width: 100%;
     margin: 0 auto;
   }
 
@@ -206,8 +220,8 @@
   }
 
   .btn-hero {
-    padding: 22px 18px;
-    min-height: 68px;
+    padding: 24px 18px;
+    min-height: 78px;
     font-size: 1.38rem;
     font-weight: 800;
     border-radius: 12px;
@@ -220,11 +234,11 @@
     display: none;
     background: linear-gradient(90deg, #b45309, #f59e0b);
     color: #000;
-    padding: 14px 20px;
+    padding: 12px 16px;
     border-radius: var(--radius);
-    margin-bottom: 20px;
+    margin-bottom: 12px;
     font-weight: 700;
-    font-size: 1.02rem;
+    font-size: 1rem;
     justify-content: space-between;
     align-items: center;
     box-shadow: 0 4px 20px rgba(245, 158, 11, 0.4);
@@ -273,7 +287,7 @@
   .btn-success:hover { background: #059669; }
   .btn-whatsapp { background: var(--whatsapp); color: #0f172a; }
   .btn-whatsapp:hover { background: var(--whatsapp-hover); }
-  .btn-sm { padding: 9px 13px; font-size: 1.02rem; }
+  .btn-sm { padding: 6px 10px; font-size: 0.85rem; }
 
   .btn-mic {
     background: var(--info);
@@ -297,20 +311,20 @@
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
     border-bottom: 1px solid var(--border);
-    padding-bottom: 12px;
+    padding-bottom: 10px;
   }
 
   .tab-btn {
     background: var(--surface);
     color: var(--text-muted);
     border: 1px solid var(--border);
-    padding: 12px 16px;
+    padding: 11px 15px;
     border-radius: 8px;
     font-weight: 700;
     cursor: pointer;
-    font-size: 1.08rem;
+    font-size: 1.05rem;
     touch-action: manipulation;
   }
 
@@ -338,14 +352,14 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 20px;
-    margin-bottom: 20px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
   }
 
   .card-title {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     font-weight: 700;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
     color: var(--accent);
     display: flex;
     justify-content: space-between;
@@ -487,7 +501,6 @@
   .tag-return { background: rgba(59, 130, 246, 0.2); color: var(--info); }
   .tag-due { background: var(--accent); color: #000; animation: pulse 1.2s infinite; }
 
-  /* AMEND LIST ITEMS ON HOME */
   .amend-list {
     display: flex;
     flex-direction: column;
@@ -533,6 +546,13 @@
     border-radius: 10px;
   }
 
+  .nudge-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+  }
+
   .plain-report-box {
     background: #090d16;
     border: 1px solid var(--border);
@@ -558,7 +578,7 @@
 
   .empty-msg {
     text-align: center;
-    padding: 24px;
+    padding: 20px;
     color: var(--text-muted);
     font-style: italic;
   }
@@ -566,11 +586,10 @@
   .sound-bar {
     display: flex;
     align-items: center;
-    gap: 10px;
-    font-size: 0.92rem;
+    gap: 6px;
+    font-size: 0.85rem;
     color: var(--text-muted);
     flex-wrap: wrap;
-    margin-top: 4px;
   }
 </style>
 </head>
@@ -580,7 +599,7 @@
   <div class="lock-card">
     <div class="brand-badge" style="display:inline-block;">SWIFTCABS</div>
     <div id="lockTitle" class="lock-title">Enter 4-Digit PIN</div>
-    <div id="lockSub" class="lock-sub">Unlock dispatch system</div>
+    <div id="lockSub" class="lock-sub">Unlock system</div>
 
     <div class="pin-dots" id="pinDots">
       <div class="pin-dot"></div>
@@ -619,17 +638,16 @@
 
 <header>
   <div class="brand">
-    <div class="brand-badge">SWIFTCABS</div>
-    <div>
-      <div style="font-weight: 700; font-size: 1.1rem;">Dispatch &amp; Booking System</div>
+    <div class="brand-left">
+      <div class="brand-badge">SWIFTCABS</div>
       <div class="sound-bar">
-        <span id="audioStatus">🔊 Alerts Ready</span>
+        <span id="audioStatus">🔊</span>
         <button type="button" class="btn btn-secondary btn-sm" id="btnTestSound">Test Sound</button>
         <button type="button" class="btn btn-secondary btn-sm" id="btnLockNow">🔒 Lock</button>
       </div>
     </div>
+    <div id="headerNavAction"></div>
   </div>
-  <div id="headerNavAction"></div>
 </header>
 
 <div class="container">
@@ -674,6 +692,12 @@
           <div class="form-group">
             <label for="amendNewTimeInput">New Time (24-hour, or leave blank for Anytime)</label>
             <input type="time" id="amendNewTimeInput" style="font-size:1.15rem; padding:12px;">
+            <div class="nudge-row">
+              <button type="button" class="btn btn-secondary btn-sm" data-nudge="-30">-30m</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-nudge="-15">-15m</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-nudge="15">+15m</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-nudge="30">+30m</button>
+            </div>
           </div>
           <div class="form-group" id="amendScopeGroup" style="display:none;">
             <label for="amendBlockScope">Apply Change To</label>
@@ -767,7 +791,7 @@
 
     <div class="card">
       <div class="card-title">Next Upcoming Call</div>
-      <div id="nextCallBox" style="font-size: 1.1rem;">No upcoming bookings scheduled.</div>
+      <div id="nextCallBox" style="font-size: 1.05rem;">No upcoming bookings scheduled.</div>
     </div>
 
   </div>
@@ -775,7 +799,7 @@
   <!-- PAGE 2: REPORTS & BOOKINGS -->
   <div id="page-reports" class="page-view">
 
-    <div style="margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+    <div style="margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
       <button type="button" class="btn btn-secondary" id="btnBackHome">← Back to Home</button>
       <span id="reportsMiniClock" style="color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums;"></span>
     </div>
@@ -884,6 +908,10 @@
           <div>
             <div style="font-weight:700; font-size:1rem;">Security &amp; Unlock Settings (Android Fingerprint + 4-Digit PIN)</div>
             <div id="securityStatusText" style="font-size: 0.9rem; color: var(--text-muted);">Checking lock settings...</div>
+            <label class="checkbox-label" style="margin-top:8px; font-size:0.92rem;">
+              <input type="checkbox" id="chkAutoLockHidden">
+              Auto-lock after 60s when tab is hidden
+            </label>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="btn btn-secondary btn-sm" id="btnSetPin">🔢 Set / Change 4-Digit PIN</button>
@@ -922,9 +950,11 @@
 
   let authState = {
     pin: '',
-    bioCredId: ''
+    bioCredId: '',
+    autoLockHidden: false
   };
 
+  let hiddenSince = null;
   let pinEntry = '';
   let lockMode = 'unlock';
   let tempNewPin = '';
@@ -944,16 +974,21 @@
         const parsed = JSON.parse(raw);
         authState.pin = parsed.pin || '';
         authState.bioCredId = parsed.bioCredId || '';
+        authState.autoLockHidden = Boolean(parsed.autoLockHidden);
       }
     } catch (e) {
-      authState = { pin: '', bioCredId: '' };
+      authState = { pin: '', bioCredId: '', autoLockHidden: false };
     }
+    const chk = document.getElementById('chkAutoLockHidden');
+    if (chk) chk.checked = authState.autoLockHidden;
   }
 
   function saveAuth() {
     try {
       localStorage.setItem(AUTH_KEY, JSON.stringify(authState));
-    } catch (e) {}
+    } catch (e) {
+      showBanner('⚠️ Could not save security settings to browser storage.', true);
+    }
     updateSecurityStatusText();
   }
 
@@ -1091,7 +1126,7 @@
       const cred = await navigator.credentials.create({
         publicKey: {
           challenge: challenge,
-          rp: { name: 'Swiftcabs Dispatch' },
+          rp: { name: 'Swiftcabs' },
           user: {
             id: userId,
             name: 'swiftcabs-driver',
@@ -1150,7 +1185,7 @@
 
   function disableAppLock() {
     if (!confirm('Remove the 4-digit PIN and fingerprint lock?')) return;
-    authState = { pin: '', bioCredId: '' };
+    authState = { pin: '', bioCredId: '', autoLockHidden: false };
     saveAuth();
     showBanner('🔓 App lock disabled.', false);
   }
@@ -1264,7 +1299,9 @@
     pruneStaleNotifications();
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-    } catch (e) {}
+    } catch (e) {
+      showBanner('⚠️ Storage full or blocked — export a JSON backup right away.', true);
+    }
     refreshAllViews();
   }
 
@@ -1276,6 +1313,22 @@
       parts.push('(' + (hasFrom ? item.from : '?') + ' → ' + (hasTo ? item.to : '?') + ')');
     }
     return parts.join(' ');
+  }
+
+  function nudgeTimeInput(inputEl, deltaMinutes) {
+    let baseMinutes;
+    if (inputEl.value && /^\d{2}:\d{2}$/.test(inputEl.value)) {
+      const [h, m] = inputEl.value.split(':').map(Number);
+      baseMinutes = h * 60 + m;
+    } else {
+      const now = new Date();
+      baseMinutes = now.getHours() * 60 + now.getMinutes();
+    }
+    let next = (baseMinutes + deltaMinutes) % 1440;
+    if (next < 0) next += 1440;
+    const nh = String(Math.floor(next / 60)).padStart(2, '0');
+    const nm = String(next % 60).padStart(2, '0');
+    inputEl.value = nh + ':' + nm;
   }
 
   function goToHomePage() {
@@ -1862,6 +1915,22 @@
     });
   }
 
+  function completeOccurrence(id, type, dateStr) {
+    if (type === 'SINGLE') {
+      db.singleBookings = db.singleBookings.filter(b => b.id !== id);
+      saveDB();
+      showBanner('✔️ Marked booking complete and removed.', false);
+    } else {
+      const blk = db.blockBookings.find(b => b.id === id);
+      if (blk) {
+        if (!blk.cancelledDates) blk.cancelledDates = [];
+        if (!blk.cancelledDates.includes(dateStr)) blk.cancelledDates.push(dateStr);
+        saveDB();
+        showBanner('✔️ Marked ' + blk.name + '\'s block run on ' + dateStr + ' as complete.', false);
+      }
+    }
+  }
+
   function cancelSingleOccurrence(id, type, dateStr) {
     if (type === 'SINGLE') {
       const target = db.singleBookings.find(b => b.id === id);
@@ -2049,6 +2118,12 @@
       }
 
       const tdAction = document.createElement('td');
+      tdAction.style.cssText = 'display:flex; gap:6px; flex-wrap:wrap;';
+      if (dateStr === todayStr) {
+        tdAction.appendChild(makeBtn('Done', 'btn btn-success btn-sm', () => {
+          completeOccurrence(item.id, item.type, item.date);
+        }));
+      }
       tdAction.appendChild(makeBtn('Cancel', 'btn btn-danger', () => {
         cancelSingleOccurrence(item.id, item.type, item.date);
       }));
@@ -2341,7 +2416,7 @@
 
       const left = document.createElement('div');
       const timeSpan = document.createElement('span');
-      timeSpan.style.cssText = 'font-size:1.3rem; font-weight:800; color:var(--accent);';
+      timeSpan.style.cssText = 'font-size:1.25rem; font-weight:800; color:var(--accent);';
       timeSpan.textContent = nextCall.time;
       left.appendChild(timeSpan);
       left.appendChild(document.createTextNode(' '));
@@ -2531,7 +2606,7 @@
       });
     }
 
-    const csvContent = rows.map(r => r.map(cell => '"' + String(cell).replace(/"/g, '""') + '"').join(',')).join('\r\n');
+    const csvContent = rows.map(r => r.map(cell => '"' + String(cell).replace(/"/g, '""') + '"').join(',')).join('\n');
     const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
@@ -2647,6 +2722,28 @@
       }
     });
 
+    document.getElementById('chkAutoLockHidden').addEventListener('change', (e) => {
+      if (e.target.checked && !authState.pin) {
+        e.target.checked = false;
+        alert('Set a 4-digit PIN first before enabling auto-lock.');
+        openLockScreen('setup');
+        return;
+      }
+      authState.autoLockHidden = e.target.checked;
+      saveAuth();
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        hiddenSince = Date.now();
+      } else if (hiddenSince && authState.pin && authState.autoLockHidden && !isLockOverlayOpen()) {
+        if ((Date.now() - hiddenSince) >= 60000) {
+          openLockScreen('unlock');
+        }
+        hiddenSince = null;
+      }
+    });
+
     document.querySelectorAll('#pinPad [data-digit]').forEach(btn => {
       btn.addEventListener('click', () => handlePinDigit(btn.getAttribute('data-digit')));
     });
@@ -2685,6 +2782,11 @@
     document.getElementById('btnOpenAmendBooking').addEventListener('click', openAmendPanel);
     document.getElementById('btnCloseAmendBooking').addEventListener('click', closeAmendPanel);
     document.getElementById('amendSearchInput').addEventListener('input', renderAmendList);
+    document.querySelectorAll('[data-nudge]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        nudgeTimeInput(document.getElementById('amendNewTimeInput'), Number(btn.getAttribute('data-nudge')));
+      });
+    });
     document.getElementById('btnSaveAmendedTime').addEventListener('click', saveAmendedBookingTime);
     document.getElementById('btnCancelAmendEdit').addEventListener('click', () => {
       activeAmendTarget = null;
@@ -2762,4 +2864,4 @@
 })();
 </script>
 </body>
-</html> 
+</html>
