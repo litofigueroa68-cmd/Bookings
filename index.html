@@ -57,14 +57,14 @@
   }
 
   .lock-title {
-    font-size: 1.25rem;
+    font-size: 1.3rem;
     font-weight: 800;
     color: var(--text);
     margin: 12px 0 6px;
   }
 
   .lock-sub {
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     color: var(--text-muted);
     margin-bottom: 18px;
   }
@@ -101,8 +101,8 @@
     color: var(--text);
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 15px 0;
-    font-size: 1.35rem;
+    padding: 16px 0;
+    font-size: 1.5rem;
     font-weight: 700;
     cursor: pointer;
     user-select: none;
@@ -114,13 +114,13 @@
   }
 
   .pin-key.pin-fn {
-    font-size: 0.95rem;
+    font-size: 1.1rem;
     color: var(--text-muted);
   }
 
   .lock-error {
     color: var(--danger);
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     font-weight: 700;
     min-height: 20px;
     margin-bottom: 8px;
@@ -153,7 +153,7 @@
     padding: 6px 12px;
     border-radius: 6px;
     letter-spacing: 0.5px;
-    font-size: 1.1rem;
+    font-size: 1.15rem;
   }
 
   .container {
@@ -169,13 +169,13 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 28px 20px;
+    padding: 20px 16px 24px;
     text-align: center;
     margin-bottom: 20px;
   }
 
   .hero-clock {
-    font-size: 3.1rem;
+    font-size: 2.2rem;
     font-weight: 800;
     color: var(--accent);
     font-variant-numeric: tabular-nums;
@@ -184,26 +184,36 @@
   }
 
   .hero-date {
-    font-size: 1.2rem;
+    font-size: 1.05rem;
     font-weight: 600;
     color: var(--text-muted);
-    margin-top: 6px;
-    margin-bottom: 24px;
+    margin-top: 4px;
+    margin-bottom: 20px;
   }
 
   .hero-actions {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: 1fr;
     gap: 14px;
-    max-width: 620px;
+    max-width: 680px;
     margin: 0 auto;
   }
 
+  @media (min-width: 680px) {
+    .hero-actions {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
   .btn-hero {
-    padding: 16px 20px;
-    font-size: 1.1rem;
-    border-radius: 10px;
+    padding: 22px 18px;
+    min-height: 68px;
+    font-size: 1.38rem;
+    font-weight: 800;
+    border-radius: 12px;
     justify-content: center;
+    width: 100%;
+    touch-action: manipulation;
   }
 
   #alertBanner {
@@ -214,10 +224,12 @@
     border-radius: var(--radius);
     margin-bottom: 20px;
     font-weight: 700;
+    font-size: 1.02rem;
     justify-content: space-between;
     align-items: center;
     box-shadow: 0 4px 20px rgba(245, 158, 11, 0.4);
     animation: pulse 1.5s infinite;
+    gap: 10px;
   }
 
   #alertBanner.error-banner {
@@ -236,22 +248,24 @@
     background: var(--accent);
     color: var(--accent-text);
     border: none;
-    padding: 10px 16px;
-    border-radius: 6px;
+    padding: 12px 18px;
+    border-radius: 8px;
     font-weight: 700;
     cursor: pointer;
-    font-size: 0.95rem;
+    font-size: 1.12rem;
+    line-height: 1.25;
     transition: background 0.15s;
     display: inline-flex;
     align-items: center;
     gap: 6px;
     text-decoration: none;
+    touch-action: manipulation;
   }
 
   .btn:hover { background: var(--accent-hover); }
   .btn-secondary { background: var(--surface-hover); color: var(--text); }
   .btn-secondary:hover { background: #475569; }
-  .btn-danger { background: var(--danger); color: #fff; padding: 6px 10px; font-size: 0.85rem; }
+  .btn-danger { background: var(--danger); color: #fff; padding: 9px 14px; font-size: 1.02rem; }
   .btn-danger:hover { background: var(--danger-hover); }
   .btn-info { background: var(--info); color: #fff; }
   .btn-info:hover { background: #2563eb; }
@@ -259,7 +273,7 @@
   .btn-success:hover { background: #059669; }
   .btn-whatsapp { background: var(--whatsapp); color: #0f172a; }
   .btn-whatsapp:hover { background: var(--whatsapp-hover); }
-  .btn-sm { padding: 6px 10px; font-size: 0.85rem; }
+  .btn-sm { padding: 9px 13px; font-size: 1.02rem; }
 
   .btn-mic {
     background: var(--info);
@@ -273,7 +287,7 @@
   }
 
   .mic-status {
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     color: var(--accent);
     font-weight: 600;
     min-height: 20px;
@@ -292,11 +306,12 @@
     background: var(--surface);
     color: var(--text-muted);
     border: 1px solid var(--border);
-    padding: 10px 16px;
+    padding: 12px 16px;
     border-radius: 8px;
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
-    font-size: 0.95rem;
+    font-size: 1.08rem;
+    touch-action: manipulation;
   }
 
   .tab-btn.active {
@@ -313,9 +328,9 @@
 
   .badge-count {
     background: rgba(0,0,0,0.25);
-    padding: 2px 7px;
+    padding: 2px 8px;
     border-radius: 12px;
-    font-size: 0.8rem;
+    font-size: 0.9rem;
     margin-left: 6px;
   }
 
@@ -328,7 +343,7 @@
   }
 
   .card-title {
-    font-size: 1.15rem;
+    font-size: 1.2rem;
     font-weight: 700;
     margin-bottom: 16px;
     color: var(--accent);
@@ -339,6 +354,7 @@
     gap: 10px;
   }
 
+  .card-title.info-title { color: var(--info); }
   .card-title.danger-title { color: var(--danger); }
 
   .form-grid {
@@ -366,7 +382,7 @@
   }
 
   label {
-    font-size: 0.85rem;
+    font-size: 0.92rem;
     font-weight: 600;
     color: var(--text-muted);
   }
@@ -375,9 +391,9 @@
     background: var(--bg);
     border: 1px solid var(--border);
     color: var(--text);
-    padding: 10px 12px;
+    padding: 11px 12px;
     border-radius: 6px;
-    font-size: 1rem;
+    font-size: 1.05rem;
   }
 
   textarea {
@@ -409,12 +425,12 @@
     cursor: pointer;
     font-weight: 600;
     color: var(--text);
-    font-size: 0.95rem;
+    font-size: 1rem;
   }
 
   .checkbox-label input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
     accent-color: var(--accent);
   }
 
@@ -438,13 +454,13 @@
   th, td {
     padding: 12px;
     border-bottom: 1px solid var(--border);
-    font-size: 0.95rem;
+    font-size: 0.98rem;
     vertical-align: top;
   }
 
   th {
     color: var(--text-muted);
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     text-transform: uppercase;
     letter-spacing: 0.5px;
   }
@@ -461,7 +477,7 @@
     display: inline-block;
     padding: 3px 8px;
     border-radius: 4px;
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     font-weight: 700;
     text-transform: uppercase;
   }
@@ -471,6 +487,52 @@
   .tag-return { background: rgba(59, 130, 246, 0.2); color: var(--info); }
   .tag-due { background: var(--accent); color: #000; animation: pulse 1.2s infinite; }
 
+  /* AMEND LIST ITEMS ON HOME */
+  .amend-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .amend-row {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .amend-row-info {
+    flex: 1;
+    min-width: 190px;
+  }
+
+  .amend-row-meta {
+    font-weight: 800;
+    color: var(--accent);
+    font-size: 1.05rem;
+    margin-bottom: 3px;
+  }
+
+  .amend-row-details {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--text);
+    word-break: break-word;
+  }
+
+  .amend-editor-box {
+    margin-top: 16px;
+    padding: 16px;
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid var(--info);
+    border-radius: 10px;
+  }
+
   .plain-report-box {
     background: #090d16;
     border: 1px solid var(--border);
@@ -478,7 +540,7 @@
     padding: 16px;
     font-family: "Courier New", Courier, monospace;
     white-space: pre-wrap;
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     color: #e2e8f0;
     max-height: 450px;
     overflow-y: auto;
@@ -496,7 +558,7 @@
 
   .empty-msg {
     text-align: center;
-    padding: 30px;
+    padding: 24px;
     color: var(--text-muted);
     font-style: italic;
   }
@@ -505,15 +567,15 @@
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 0.85rem;
+    font-size: 0.92rem;
     color: var(--text-muted);
     flex-wrap: wrap;
+    margin-top: 4px;
   }
 </style>
 </head>
 <body>
 
-<!-- LOCK SCREEN OVERLAY (PIN + ANDROID FINGERPRINT / DEVICE UNLOCK) -->
 <div id="lockOverlay" style="display:none;">
   <div class="lock-card">
     <div class="brand-badge" style="display:inline-block;">SWIFTCABS</div>
@@ -559,7 +621,7 @@
   <div class="brand">
     <div class="brand-badge">SWIFTCABS</div>
     <div>
-      <div style="font-weight: 700; font-size: 1.05rem;">Dispatch &amp; Booking System</div>
+      <div style="font-weight: 700; font-size: 1.1rem;">Dispatch &amp; Booking System</div>
       <div class="sound-bar">
         <span id="audioStatus">🔊 Alerts Ready</span>
         <button type="button" class="btn btn-secondary btn-sm" id="btnTestSound">Test Sound</button>
@@ -586,12 +648,51 @@
 
       <div class="hero-actions">
         <button type="button" class="btn btn-hero" id="btnOpenNewBooking">+ Add New Booking</button>
+        <button type="button" class="btn btn-info btn-hero" id="btnOpenAmendBooking">🕒 Amend Time</button>
         <button type="button" class="btn btn-secondary btn-hero" id="btnGoReports">
-          📊 Reports &amp; Bookings (<span id="homeTodayBadge">0</span> Today)
+          📊 Reports (<span id="homeTodayBadge">0</span> Today)
         </button>
       </div>
     </div>
 
+    <!-- AMEND BOOKING TIME PANEL -->
+    <div id="amendBookingCard" class="card" style="display: none;">
+      <div class="card-title info-title">
+        <span>Amend Booking Time</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="btnCloseAmendBooking">✕ Close</button>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 14px;">
+        <label for="amendSearchInput">Search Customer Name, Details, Day, or Date</label>
+        <input type="text" id="amendSearchInput" placeholder="Type name, street, day, or YYYY-MM-DD...">
+      </div>
+
+      <div id="amendEditorBox" class="amend-editor-box" style="display:none; margin-bottom: 16px;">
+        <div style="font-weight:800; color:var(--info); margin-bottom:6px;" id="amendEditingTitle">Editing Booking</div>
+        <div style="font-size:0.95rem; margin-bottom:12px; color:var(--text);" id="amendEditingDetails"></div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="amendNewTimeInput">New Time (24-hour, or leave blank for Anytime)</label>
+            <input type="time" id="amendNewTimeInput" style="font-size:1.15rem; padding:12px;">
+          </div>
+          <div class="form-group" id="amendScopeGroup" style="display:none;">
+            <label for="amendBlockScope">Apply Change To</label>
+            <select id="amendBlockScope" style="font-size:1rem; padding:12px;">
+              <option value="single_date">This Date Only (One-off time change)</option>
+              <option value="all_weeks">All Future Weeks (Update Weekly Block)</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top: 14px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-info" id="btnSaveAmendedTime" style="padding:14px 20px; font-size:1.15rem;">Save New Time</button>
+          <button type="button" class="btn btn-secondary" id="btnCancelAmendEdit" style="padding:14px 18px;">Cancel</button>
+        </div>
+      </div>
+
+      <div id="amendBookingsList" class="amend-list"></div>
+    </div>
+
+    <!-- NEW BOOKING PANEL -->
     <div id="newBookingCard" class="card" style="display: none;">
       <div class="card-title">
         <span>New Taxi Booking</span>
@@ -603,8 +704,8 @@
           <div class="form-group full-width">
             <div class="label-row">
               <label for="custName">Name &amp; Job Details (Pickup, Drop-off, Phone, Notes — all optional)</label>
-              <div style="display:flex; gap:6px; align-items:center;">
-                <select id="speechLang" style="padding:5px 8px; font-size:0.85rem;">
+              <div style="display:flex; gap:8px; align-items:center;">
+                <select id="speechLang" style="padding:8px 10px; font-size:0.95rem;">
                   <option value="en-GB">English (UK)</option>
                   <option value="es-ES">Español</option>
                 </select>
@@ -658,15 +759,15 @@
         </div>
 
         <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
-          <button type="submit" class="btn">Save Booking</button>
-          <button type="button" class="btn btn-secondary" id="btnClearForm">Clear</button>
+          <button type="submit" class="btn" style="padding: 14px 22px; font-size: 1.15rem;">Save Booking</button>
+          <button type="button" class="btn btn-secondary" id="btnClearForm" style="padding: 14px 20px;">Clear</button>
         </div>
       </form>
     </div>
 
     <div class="card">
       <div class="card-title">Next Upcoming Call</div>
-      <div id="nextCallBox" style="font-size: 1.05rem;">No upcoming bookings scheduled.</div>
+      <div id="nextCallBox" style="font-size: 1.1rem;">No upcoming bookings scheduled.</div>
     </div>
 
   </div>
@@ -725,7 +826,7 @@
             <button type="button" class="btn btn-info btn-sm" data-copy="blocks">📋 Copy Text</button>
           </div>
         </div>
-        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 14px;">
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 14px;">
           Block bookings repeat automatically every week on their assigned day and time until cancelled.
         </p>
         <div id="blocksTableContainer" class="table-wrap"></div>
@@ -779,11 +880,10 @@
         </div>
         <div id="plainReportOutput" class="plain-report-box">Select a report button above to view plain text...</div>
 
-        <!-- SECURITY & BIOMETRIC SETTINGS -->
         <div style="margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
           <div>
-            <div style="font-weight:700; font-size:0.95rem;">Security &amp; Unlock Settings (Android Fingerprint + 4-Digit PIN)</div>
-            <div id="securityStatusText" style="font-size: 0.85rem; color: var(--text-muted);">Checking lock settings...</div>
+            <div style="font-weight:700; font-size:1rem;">Security &amp; Unlock Settings (Android Fingerprint + 4-Digit PIN)</div>
+            <div id="securityStatusText" style="font-size: 0.9rem; color: var(--text-muted);">Checking lock settings...</div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="btn btn-secondary btn-sm" id="btnSetPin">🔢 Set / Change 4-Digit PIN</button>
@@ -793,7 +893,7 @@
         </div>
 
         <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-          <span style="font-size: 0.85rem; color: var(--text-muted);">Backup or transfer your database between mobile &amp; laptop:</span>
+          <span style="font-size: 0.9rem; color: var(--text-muted);">Backup or transfer your database between mobile &amp; laptop:</span>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" class="btn btn-secondary btn-sm" id="btnExportJSON">💾 Save Backup (.json)</button>
             <label class="btn btn-secondary btn-sm" style="cursor:pointer;">
@@ -826,10 +926,16 @@
   };
 
   let pinEntry = '';
-  let lockMode = 'unlock'; // 'unlock' | 'setup' | 'confirm'
+  let lockMode = 'unlock';
   let tempNewPin = '';
+  let returnDateManuallyEdited = false;
+  let activeAmendTarget = null;
 
   const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+  function isLockOverlayOpen() {
+    return document.getElementById('lockOverlay').style.display === 'flex';
+  }
 
   function loadAuth() {
     try {
@@ -1129,6 +1235,16 @@
     });
   }
 
+  function pruneStaleNotifications() {
+    const todayStr = getTodayStr();
+    db.notifiedIds = db.notifiedIds.filter(key => {
+      const parts = String(key).split('_');
+      const datePart = parts[parts.length - 1];
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(datePart)) return true;
+      return datePart >= todayStr;
+    });
+  }
+
   function loadDB() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -1137,6 +1253,7 @@
         db.singleBookings = Array.isArray(parsed.singleBookings) ? parsed.singleBookings : [];
         db.blockBookings = Array.isArray(parsed.blockBookings) ? parsed.blockBookings : [];
         db.notifiedIds = Array.isArray(parsed.notifiedIds) ? parsed.notifiedIds : [];
+        pruneStaleNotifications();
       }
     } catch (e) {
       db = { singleBookings: [], blockBookings: [], notifiedIds: [] };
@@ -1144,6 +1261,7 @@
   }
 
   function saveDB() {
+    pruneStaleNotifications();
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
     } catch (e) {}
@@ -1183,6 +1301,7 @@
   }
 
   function openNewBookingForm() {
+    closeAmendPanel();
     const card = document.getElementById('newBookingCard');
     card.style.display = 'block';
     resetForm();
@@ -1195,6 +1314,255 @@
       try { recognition.stop(); } catch (e) {}
     }
     document.getElementById('newBookingCard').style.display = 'none';
+  }
+
+  /* AMEND TIME FUNCTIONS ON HOME PAGE */
+  function openAmendPanel() {
+    closeNewBookingForm();
+    activeAmendTarget = null;
+    document.getElementById('amendEditorBox').style.display = 'none';
+    document.getElementById('amendSearchInput').value = '';
+    const card = document.getElementById('amendBookingCard');
+    card.style.display = 'block';
+    renderAmendList();
+  }
+
+  function closeAmendPanel() {
+    activeAmendTarget = null;
+    document.getElementById('amendEditorBox').style.display = 'none';
+    document.getElementById('amendBookingCard').style.display = 'none';
+  }
+
+  function getUpcomingAmendableItems() {
+    const todayStr = getTodayStr();
+    const items = [];
+
+    db.singleBookings
+      .filter(b => b.date >= todayStr)
+      .forEach(b => {
+        items.push({
+          kind: 'SINGLE',
+          id: b.id,
+          name: b.name,
+          from: b.from,
+          to: b.to,
+          date: b.date,
+          dayName: b.dayName,
+          time: b.time || '',
+          isReturn: b.isReturn,
+          sortKey: b.date + '_' + (b.time || '99:99')
+        });
+      });
+
+    const todayDate = parseDateLocal(todayStr);
+    const todayDow = todayDate.getDay();
+
+    db.blockBookings.forEach(b => {
+      let offset = (b.dayOfWeek - todayDow + 7) % 7;
+      let nextDateObj = new Date(todayDate.getFullYear(), todayDate.getMonth(), todayDate.getDate() + offset);
+      let nextDateStr = formatDateLocal(nextDateObj);
+
+      while (nextDateStr < b.startDate || (b.cancelledDates || []).includes(nextDateStr)) {
+        nextDateObj.setDate(nextDateObj.getDate() + 7);
+        nextDateStr = formatDateLocal(nextDateObj);
+      }
+
+      items.push({
+        kind: 'BLOCK',
+        id: b.id,
+        name: b.name,
+        from: b.from,
+        to: b.to,
+        date: nextDateStr,
+        dayName: b.dayName,
+        dayOfWeek: b.dayOfWeek,
+        time: b.time || '',
+        isReturn: b.isReturn,
+        sortKey: nextDateStr + '_' + (b.time || '99:99')
+      });
+    });
+
+    return items.sort((a, b) => a.sortKey.localeCompare(b.sortKey));
+  }
+
+  function renderAmendList() {
+    const container = document.getElementById('amendBookingsList');
+    if (!container) return;
+    container.innerHTML = '';
+
+    const searchInput = document.getElementById('amendSearchInput');
+    const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+
+    const list = getUpcomingAmendableItems().filter(item => {
+      if (!q) return true;
+      return (
+        formatDetails(item).toLowerCase().includes(q) ||
+        item.date.includes(q) ||
+        item.dayName.toLowerCase().includes(q) ||
+        (item.time || '').includes(q)
+      );
+    });
+
+    if (list.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-msg';
+      empty.textContent = 'No upcoming bookings found to amend.';
+      container.appendChild(empty);
+      return;
+    }
+
+    const todayStr = getTodayStr();
+    const tomorrowStr = getTomorrowStr();
+
+    list.forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'amend-row';
+
+      const info = document.createElement('div');
+      info.className = 'amend-row-info';
+
+      const meta = document.createElement('div');
+      meta.className = 'amend-row-meta';
+      let dayBadge = item.dayName + ' ' + item.date;
+      if (item.date === todayStr) dayBadge = 'TODAY (' + item.date + ')';
+      else if (item.date === tomorrowStr) dayBadge = 'TOMORROW (' + item.date + ')';
+
+      meta.textContent = (item.time || 'Anytime') + ' • ' + dayBadge;
+      info.appendChild(meta);
+
+      const det = document.createElement('div');
+      det.className = 'amend-row-details';
+      det.textContent = formatDetails(item) + ' ';
+
+      const typeTag = document.createElement('span');
+      typeTag.className = 'tag ' + (item.kind === 'BLOCK' ? 'tag-block' : 'tag-single');
+      typeTag.textContent = item.kind === 'BLOCK' ? 'Weekly Block' : 'Single';
+      det.appendChild(typeTag);
+
+      if (item.isReturn) {
+        det.appendChild(document.createTextNode(' '));
+        const retTag = document.createElement('span');
+        retTag.className = 'tag tag-return';
+        retTag.textContent = 'Return';
+        det.appendChild(retTag);
+      }
+
+      info.appendChild(det);
+
+      const btn = makeBtn('Change Time', 'btn btn-info', () => startEditingBookingTime(item));
+      btn.style.padding = '12px 18px';
+      btn.style.fontSize = '1.08rem';
+
+      row.appendChild(info);
+      row.appendChild(btn);
+      container.appendChild(row);
+    });
+  }
+
+  function startEditingBookingTime(item) {
+    activeAmendTarget = item;
+    const editor = document.getElementById('amendEditorBox');
+    const titleEl = document.getElementById('amendEditingTitle');
+    const detEl = document.getElementById('amendEditingDetails');
+    const timeInput = document.getElementById('amendNewTimeInput');
+    const scopeGroup = document.getElementById('amendScopeGroup');
+    const scopeSelect = document.getElementById('amendBlockScope');
+
+    titleEl.textContent = item.kind === 'BLOCK'
+      ? ('Amending Weekly Block (' + item.dayName + 's — next: ' + item.date + ')')
+      : ('Amending Booking (' + item.dayName + ' ' + item.date + ')');
+
+    detEl.textContent = formatDetails(item) + ' (Current time: ' + (item.time || 'Anytime') + ')';
+    timeInput.value = item.time || '';
+
+    if (item.kind === 'BLOCK') {
+      scopeGroup.style.display = 'flex';
+      scopeSelect.options[0].textContent = 'This Date Only (' + item.date + ' — one-off change)';
+      scopeSelect.value = 'single_date';
+    } else {
+      scopeGroup.style.display = 'none';
+    }
+
+    editor.style.display = 'block';
+    timeInput.focus();
+  }
+
+  function saveAmendedBookingTime() {
+    if (!activeAmendTarget) return;
+    getAudioCtx();
+
+    const newTime = document.getElementById('amendNewTimeInput').value.trim();
+    const target = activeAmendTarget;
+
+    if (target.kind === 'SINGLE') {
+      const booking = db.singleBookings.find(b => b.id === target.id);
+      if (!booking) return;
+
+      if (newTime && newTime !== booking.time) {
+        const conflict = checkConflictExcluding(booking.date, newTime, false, booking.id);
+        if (conflict) {
+          playDuplicateBeep();
+          showBanner('🚨 TIME CONFLICT: ' + conflict, true);
+          return;
+        }
+      }
+
+      const oldTime = booking.time || 'Anytime';
+      booking.time = newTime;
+      db.notifiedIds = db.notifiedIds.filter(k => k !== (booking.id + '_' + booking.date));
+      saveDB();
+      closeAmendPanel();
+      showBanner('✅ Amended time for ' + booking.name + ' (' + booking.date + '): ' + oldTime + ' → ' + (newTime || 'Anytime') + '.', false);
+    } else {
+      const blk = db.blockBookings.find(b => b.id === target.id);
+      if (!blk) return;
+
+      const scope = document.getElementById('amendBlockScope').value;
+
+      if (scope === 'all_weeks') {
+        if (newTime && newTime !== blk.time) {
+          const conflict = checkConflictExcluding(target.date, newTime, true, blk.id);
+          if (conflict) {
+            playDuplicateBeep();
+            showBanner('🚨 BLOCK CONFLICT: ' + conflict, true);
+            return;
+          }
+        }
+        const oldTime = blk.time || 'Anytime';
+        blk.time = newTime;
+        db.notifiedIds = db.notifiedIds.filter(k => !k.startsWith(blk.id + '_'));
+        saveDB();
+        closeAmendPanel();
+        showBanner('✅ Updated weekly block for ' + blk.name + ' (Every ' + blk.dayName + '): ' + oldTime + ' → ' + (newTime || 'Anytime') + '.', false);
+      } else {
+        if (newTime) {
+          const conflict = checkConflictExcluding(target.date, newTime, false, blk.id);
+          if (conflict) {
+            playDuplicateBeep();
+            showBanner('🚨 TIME CONFLICT: ' + conflict, true);
+            return;
+          }
+        }
+        if (!blk.cancelledDates) blk.cancelledDates = [];
+        if (!blk.cancelledDates.includes(target.date)) {
+          blk.cancelledDates.push(target.date);
+        }
+        db.singleBookings.push({
+          id: 'sng_' + Date.now() + '_amend',
+          name: blk.name,
+          from: blk.from,
+          to: blk.to,
+          date: target.date,
+          dayName: blk.dayName,
+          time: newTime,
+          isReturn: blk.isReturn
+        });
+        db.notifiedIds = db.notifiedIds.filter(k => k !== (blk.id + '_' + target.date));
+        saveDB();
+        closeAmendPanel();
+        showBanner('✅ Changed ' + blk.name + ' on ' + target.date + ' only to ' + (newTime || 'Anytime') + ' (weekly block unchanged).', false);
+      }
+    }
   }
 
   let audioCtx = null;
@@ -1293,18 +1661,19 @@
     target.value = DAYS[d.getDay()];
   }
 
-  function checkConflict(dateStr, timeStr, isBlock) {
+  function checkConflictExcluding(dateStr, timeStr, isBlock, excludeId) {
     if (!timeStr) return null;
 
     const targetDate = parseDateLocal(dateStr);
     const targetDow = targetDate.getDay();
 
-    const singleConflict = db.singleBookings.find(b => b.date === dateStr && b.time === timeStr);
+    const singleConflict = db.singleBookings.find(b => b.id !== excludeId && b.date === dateStr && b.time === timeStr);
     if (singleConflict) {
       return 'Slot ' + DAYS[targetDow] + ' ' + dateStr + ' at ' + timeStr + ' is already booked for ' + singleConflict.name + '!';
     }
 
     const blockConflict = db.blockBookings.find(b =>
+      b.id !== excludeId &&
       b.dayOfWeek === targetDow &&
       b.time === timeStr &&
       b.startDate <= dateStr &&
@@ -1315,11 +1684,12 @@
     }
 
     if (isBlock) {
-      const futureBlock = db.blockBookings.find(b => b.dayOfWeek === targetDow && b.time === timeStr);
+      const futureBlock = db.blockBookings.find(b => b.id !== excludeId && b.dayOfWeek === targetDow && b.time === timeStr);
       if (futureBlock) {
         return 'A weekly block booking already exists on ' + DAYS[targetDow] + 's at ' + timeStr + ' (' + futureBlock.name + ')!';
       }
       const futureSingle = db.singleBookings.find(b => {
+        if (b.id === excludeId) return false;
         const d = parseDateLocal(b.date);
         return b.date >= dateStr && d.getDay() === targetDow && b.time === timeStr;
       });
@@ -1331,14 +1701,24 @@
     return null;
   }
 
+  function checkConflict(dateStr, timeStr, isBlock) {
+    return checkConflictExcluding(dateStr, timeStr, isBlock, null);
+  }
+
+  function syncReturnDateWithMain() {
+    if (!document.getElementById('hasReturn').checked || returnDateManuallyEdited) return;
+    const mainDate = document.getElementById('bookDate').value || getTodayStr();
+    document.getElementById('returnDate').value = mainDate;
+    updateDayDisplay('returnDate', 'returnDayDisplay');
+  }
+
   function toggleReturnFields() {
     const checked = document.getElementById('hasReturn').checked;
     const retDiv = document.getElementById('returnFields');
     retDiv.style.display = checked ? 'block' : 'none';
-    const mainDate = document.getElementById('bookDate').value || getTodayStr();
-    if (checked && !document.getElementById('returnDate').value) {
-      document.getElementById('returnDate').value = mainDate;
-      updateDayDisplay('returnDate', 'returnDayDisplay');
+    if (checked) {
+      returnDateManuallyEdited = false;
+      syncReturnDateWithMain();
     }
   }
 
@@ -1445,6 +1825,7 @@
     document.getElementById('bookingForm').reset();
     document.getElementById('returnFields').style.display = 'none';
     document.getElementById('micStatus').textContent = '';
+    returnDateManuallyEdited = false;
     const today = getTodayStr();
     document.getElementById('bookDate').value = today;
     updateDayDisplay('bookDate', 'bookDayDisplay');
@@ -1923,6 +2304,7 @@
 
     let nextCall = null;
     let minDiff = Infinity;
+    let triggeredAlert = false;
 
     todaysList.forEach(item => {
       if (!item.time) return;
@@ -1937,7 +2319,7 @@
 
       if (diffMins > 0 && diffMins <= 15 && !db.notifiedIds.includes(item.instanceKey)) {
         db.notifiedIds.push(item.instanceKey);
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
+        triggeredAlert = true;
         playReminderChime();
         showBanner(
           '⏰ NEXT CALL IN ' + Math.ceil(diffMins) + ' MINS (' + item.time + '): ' + formatDetails(item),
@@ -1945,6 +2327,10 @@
         );
       }
     });
+
+    if (triggeredAlert) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
+    }
 
     const nextBox = document.getElementById('nextCallBox');
     nextBox.innerHTML = '';
@@ -2230,6 +2616,10 @@
     document.getElementById('countTomorrow').textContent = tomorrowList.length;
     document.getElementById('countBlocks').textContent = db.blockBookings.length;
 
+    if (document.getElementById('amendBookingCard').style.display === 'block') {
+      renderAmendList();
+    }
+
     renderDateTable('todayTableContainer', todayStr);
     renderDateTable('tomorrowTableContainer', tomorrowStr);
     renderBlocksTable();
@@ -2271,12 +2661,36 @@
     document.getElementById('btnBioUnlock').addEventListener('click', unlockWithFingerprint);
     document.getElementById('btnSkipPinSetup').addEventListener('click', closeLockScreen);
 
+    document.addEventListener('keydown', (e) => {
+      if (!isLockOverlayOpen()) return;
+      if (/^[0-9]$/.test(e.key)) {
+        e.preventDefault();
+        handlePinDigit(e.key);
+      } else if (e.key === 'Backspace') {
+        e.preventDefault();
+        pinEntry = pinEntry.slice(0, -1);
+        renderPinDots();
+      } else if (e.key === 'Escape') {
+        pinEntry = '';
+        renderPinDots();
+      }
+    });
+
     document.getElementById('btnSetPin').addEventListener('click', () => openLockScreen('setup'));
     document.getElementById('btnRegisterBio').addEventListener('click', registerFingerprint);
     document.getElementById('btnDisableLock').addEventListener('click', disableAppLock);
 
     document.getElementById('btnDismissBanner').addEventListener('click', dismissBanner);
     document.getElementById('btnOpenNewBooking').addEventListener('click', openNewBookingForm);
+    document.getElementById('btnOpenAmendBooking').addEventListener('click', openAmendPanel);
+    document.getElementById('btnCloseAmendBooking').addEventListener('click', closeAmendPanel);
+    document.getElementById('amendSearchInput').addEventListener('input', renderAmendList);
+    document.getElementById('btnSaveAmendedTime').addEventListener('click', saveAmendedBookingTime);
+    document.getElementById('btnCancelAmendEdit').addEventListener('click', () => {
+      activeAmendTarget = null;
+      document.getElementById('amendEditorBox').style.display = 'none';
+    });
+
     document.getElementById('btnGoReports').addEventListener('click', goToReportsPage);
     document.getElementById('btnCloseNewBooking').addEventListener('click', closeNewBookingForm);
     document.getElementById('btnClearForm').addEventListener('click', resetForm);
@@ -2287,9 +2701,15 @@
     document.getElementById('inputImportJSON').addEventListener('change', importJSONBackup);
 
     document.getElementById('bookingForm').addEventListener('submit', handleBookingSubmit);
-    document.getElementById('bookDate').addEventListener('change', () => updateDayDisplay('bookDate', 'bookDayDisplay'));
+    document.getElementById('bookDate').addEventListener('change', () => {
+      updateDayDisplay('bookDate', 'bookDayDisplay');
+      syncReturnDateWithMain();
+    });
     document.getElementById('hasReturn').addEventListener('change', toggleReturnFields);
-    document.getElementById('returnDate').addEventListener('change', () => updateDayDisplay('returnDate', 'returnDayDisplay'));
+    document.getElementById('returnDate').addEventListener('change', () => {
+      returnDateManuallyEdited = true;
+      updateDayDisplay('returnDate', 'returnDayDisplay');
+    });
     document.getElementById('cancelSearchInput').addEventListener('input', renderCancelViews);
 
     document.querySelectorAll('#page-reports .tab-btn').forEach(btn => {
@@ -2342,4 +2762,4 @@
 })();
 </script>
 </body>
-</html>
+</html> 
